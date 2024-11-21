@@ -1,3 +1,119 @@
-Preview
+There are many things to consider when designing the front end of an application. In order to understand the Continuous Glucose Monitor (CGM) application, it is necessary to understand the flow, classes, modules, and any libraries used. This will also walk through the User Interface (UI) of the application thus far. 
 
-I. React Native Graph Libraries
+## Flow of Application
+The user will start on a profile screen that displays basic information, including their name, email, and any other important information. They will click on the button to navigate to a screen in which a formula can be entered to convert frequency from the device. The user can skip this part for now or enter a formula. They will be taken to the next screen in which they will be prompted to connect to a device. They can click on the device to connect and be taken to the main screen. The main screen will have a frequency reading displayed at the top, a graph below representing data from within a certain amount of time, and an option on the bottom to disconnect from the device. Once the user disconnects from the device they will stay on the screen that prompts them to connect to a device. There is also a three bar menu option at the top left hand corner where the user can navigate to other screens. 
+The overall flow:
+* Profile
+* Optional conversion screen
+* Bluetooth connection
+* Home screen - with data and graph
+
+## React Native Graph Libraries
+For the project a big part is displaying different types of graphs. The most important will be the graph that displays the past two hours worth of glucose readings from the device. In order to ensure this graph has all the necessary functionality, it was important to research different react-native graph libraries. The graph will need to be a line chart with x axis as time and y axis as glucose level. The chart needs to be able to change as time moves, since glucose readings will be taken every 3 minutes. It also needs to display different colored areas that represent low, good, and high areas for glucose levels to be in. There are many different graph libraries in react-native. It is necessary to discuss the details of multiple before deciding on what is best suited for our application. 
+
+### React Native Chart Kit
+One simple chart library is react-native-chart-kit. This library works with expo and bare React Native apps. It is easy to use but only offers very simple capabilities. It would not be able to display the different colored areas we need to in the future. Since this library is best for apps needing quick, simple chart visualizations without complex customizations, it will not be the best to use for this project. 
+
+### React Native Gifted Charts
+Another graph library in React Native I considered was react-native-gifted-charts. This library also seemed well suited for the project requirements. It allows creation of a line plot. This library allows touch interactivity for users, but that does not seem like something needed in our application. This library is “easy-to-use” and offers customization of colors, labels, etc. However, gifted charts has limited flexibility for highly customized charts. It is supposed to be extremely beginner friendly. This library is best suited for visually appealing charts with only basic to moderate customization abilities.
+
+### Victory Native
+The original library I used for the basic hardcoded graph was victory-native. This library seems best for apps needing a high level of customization and responsiveness for visualizing data. It offers a line chart format as well which we need. There is a <VictoryArea> component of the victory library that would allow different colored area backgrounds for the chart. There are many customizations that can be added to the line chart as well. It seems this library will be best suitable for the project and offer the necessary capabilities. Upon creating the graph and testing, I also found that it will continuously update as new data points are read from the device, which is exactly what we need. It is able to create a scatter plot connected by a line, so the user can see each data point being read and the recent trend, using `<VictoryScatter>` and `<VictoryLine>`.
+
+## Screen Navigation
+This application requires navigation between screens. This is done in React Native by using `@react-navigation`, which provides a straightforward navigation solution. It is able to present navigation patterns for both Android and iOS platforms. In order to understand how the app functions, it is important to understand the setup of navigation in code. 
+
+### App.tsx
+`App.tsx` is the main file used in the React Native app setup. It is the entry point of the application, and sets up the navigation structure. App.tsx manages navigation by using the react navigation library. It uses a combination of stack and drawer navigators. The `Drawer.Navigator` creates a side menu that will allow the users to switch between the main screens of the app. Then `Stack.Navigator` is used within each `Drawer.Screen` to manage navigation within the screens. A custom header is used to display a menu icon for opening the drawer and the app name. All navigators are wrapped in a NavigationContainer, which provides context to manage navigation throughout the app. 
+Snippet of example: 
+
+```tsx
+<NavigationContainer>
+  <Drawer.Navigator initialRouteName="Profile">
+    <Drawer.Screen name="Profile" component={() => StackWithCustomHeader("Profile", ProfileScreen)} />
+    <Drawer.Screen name="Formula" component={() => StackWithCustomHeader("Formula", FormulaScreen)} />
+    ... more here
+  </Drawer.Navigator>
+</NavigationContainer>
+```
+
+Here we can see a navigation container is created around a `Drawer.Navigator` which originally routes the code to the Profile screen. Later this will be changed to route to the login screen first. Then we can see all the screens as `Drawer.Screen`, which makes it very easy to add new screens and incorporate into the project. This code continues to include all the screens we want the user to be able to navigate between. 
+
+### Purpose of types.ts
+types.ts is set up like this:
+
+```tsx
+export type RootStackParamList = {
+   Profile: undefined;
+   Graph: { heartRateHistory: number[] };
+   Bluetooth: undefined;
+   CGM: undefined;
+   UpdatedGraph: { heartRateHistory: number[] };
+   Formula: undefined;
+ };
+```
+
+The purpose of using `RootStackParamList` being created in types.ts is to define the shape of the navigation parameters for all screens in the app. If it is undefined, then no parameters are required for the screen. If you try to navigate to a screen with incorrect parameters, TypeScript will throw an error. For example, the main screen expects the formula as a String that the user would have previously entered in the Formula screen. Then when you navigate to the main screen, it would be like ``navigation.navigate(CGM, { formula: “y=5x+2” });`` for a simple example. In the future if any other screens need certain data from other screens it can be added to this file. With this RootStackParamList defined, Runtime issues are prevented because if the wrong type is provided to a screen, TypeScript will throw an error. 
+
+### Benefits of this Setup
+* Type safety: RootStackParamList ensures all navigation-related operations are strongly typed
+* Scalability: Easily add more screens or features without breaking the existing navigation structure (all screens are in the “screens” folder)
+* Reusable code: The customHeader creates a consistent user interface and allows for code to easily be reused. The setup of app.tsx also makes it very easy to reuse code with new screens
+* Modularity: Each screen/component is self-contained, and navigation responsibilities are well-separated
+
+## Displaying Data Read from Device in Chart - Graph Component
+Currently the graph works by taking the 40 most recent readings from the connected device and locally stores them to be displayed. In the future, this should be taking the data from a database with a query, but for now it is important to understand the current functionality. A variable is created to store a list of the data, and a graph component is added to the code to be displayed beneath the read value on the home screen.
+
+### Set up Variable glucoseHistory
+In the `useBLE.tsx` file, we need to add the following line in `interface BluetoothLowEnergyApi`:
+```tsx
+glucoseHistory: { x: number; y: number }[];
+```
+which is an array of objects where each object has:
+* x: Represents the time of the reading (minutes now, but will be actual time later)
+* y: Represents the glucose rate reading
+This makes it easy to display the data in the graph component. Then
+```tsx
+const [glucoseHistory, setGlucoseHistory] = useState<{ x: number; y: number }[]>([]);
+```
+is used in the useBLE.tsx class function to initialize `glucoseHistory` as a state variable, a variable that stores data that can change over time, which we need as more glucose readings come in. Then `setGlucoseHistory` is the setter function that will update glucoseHistory state (this is explained below). At the end of the class glucoseHistory is returned with the rest of the necessary variables. Since the useBLE.tsx file will pull up the CGM.tsx screen, a few lines of code are added in to pass this glucoseHistory list to the graph to use: 
+```tsx
+{connectedDevice && (
+       <View style={styles.graphContainer}>
+         <GraphComponent data={glucoseHistory} />
+       </View>
+     )}
+```
+### setGlucoseHistory Function
+In the `onGlucoseUpdate` function, a function is added:
+```tsx
+setGlucoseHistory((prev) => {
+     const interval = 3; // Assuming a 3-minute interval
+     const nextX = prev.length > 0 ? prev[prev.length - 1].x + interval : 0;
+      const newDataPoint = { x: nextX, y: +rawData };
+      // Ensure always 40 points, shifting x values back if necessary
+     const updatedHistory = [...prev, newDataPoint].map((point, index, array) => {
+       const offset = array.length > 40 ? array[array.length - 40].x : 0;
+       return { ...point, x: point.x - offset };
+     });
+      return updatedHistory.slice(-40); // Keep only the latest 40 points
+   });
+```
+which updates the glucoseHistory state using its previous value (prev). It sets a time interval between readings to 3 minutes for now, which can be changed or updated as needed. The board is not currently sending data every three minutes, so it is simulated to be so, and keeps 40 points to represent two hours worth of data. Overall this function will add every value read to glucoseHistory, and if it has over 40 points, it will remove the first one. The data point is created by using +rawData as the glucose reading (y-value), and the next time point (x-value). Since this function is a part of `onglucoseRateUpdate` it will be continuously called as each data point is being streamed.
+
+### Graph Component
+Inside the “components” folder of the project there is a GraphComponent.tsx file which is used to display the data. It takes in glucoseHistory as data and plots it as a victory native chart. In the future a dropdown menu will be added to display graphs of different time periods, which will be easy to just add more GraphComponents this same way. In the component the following lines are added: 
+```tsx
+interface GlucoseGraphProps {
+ data: { x: number; y: number }[];
+}
+```
+to use the data that was passed in from CGM.tsx. Then to plot it:
+```tsx
+<VictoryScatter
+         style={{ data: { fill: "#c43a31" } }} // Color for the points
+         size={4} // Size of each point
+         data={data}
+       />
+```
+This is not the entire code for the component but it highlights the key lines. A point is added for each data pair passed through glucoseHistory. Also in the future it may be necessary to display graphs for much longer periods of history, but this code can be reused for the most part with only a few modifications. 

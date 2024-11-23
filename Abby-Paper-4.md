@@ -1,2 +1,4 @@
-Understanding the Design
+Continuous Glucose Monitors have enabled a more proactive approach to managing diabetes. Unlike traditional methods such as the finger prick test, CGMs provide users with continuous data allowing them to make timely decisions about their glucose levels. A crucial aspect of the CGM system is their ability to seamlessly communication data between the sensor, the processing unit, and an application on an external device such as a smartphone, iPad, or tablet. This communication process is the center of the GCM system, ensuring accurate and timely glucose level readings are delivered to the user. This paper will focus on the overall design of the Glucowizzard™ and its the communication system, as well as how to optimize the communication process.
 
+### Understanding the Design
+The Glucowizzard™ is a small needle-implantable glucose sensor which is wirelessly linked to a proximity communicator interfacing with a smart device. The Glucowizzard™ is inserted just under the skin where it uses an electrochemical sensor to detect glucose levels.

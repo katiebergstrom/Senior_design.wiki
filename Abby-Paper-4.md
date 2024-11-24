@@ -2,7 +2,7 @@ Continuous Glucose Monitors have enabled a more proactive approach to managing d
 
 ### Overview of the CGM System Design
 The Glucowizzard™ is a small needle-implantable glucose sensor which is wirelessly linked to a proximity communicator interfacing with a smartdevice. The Glucowizzard™ is inserted just under the skin where it uses an electrochemical sensor to detect glucose levels. 
-
+<img width="461" alt="Screenshot 2024-11-23 at 6 13 52 PM" src="https://github.com/user-attachments/assets/b24e58d7-71de-4684-b2ea-042fba274650">
 
 Figure 1. The components and layout of the Glucowizzard™ CGM system.
 

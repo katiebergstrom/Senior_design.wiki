@@ -60,4 +60,5 @@ Streaming is the process in which the server (the smart device) is continuously 
 ## Key Differences Between Polling and Streaming
 1. **Communication Pattern**: In polling, the server makes a request to the client to pull any new data. In streaming, a more open communication system is set up in which the server is constantly on standby for the client to push over new data. The client is able to push data every time it gets an updated reading.
 2. **Data Latency**: Latency refers to the time it takes for data to travel across a network. Streaming provides data with a lower latency compared to polling because the data is sent immediately as it is updating. Polling has a higher latency because it requires the server to first send a request before the client sends its response.
-3. 
+3. **Bandwidth Usage**: Bandwidth Usage refers to the amount of data transmitted over a network in a given period. Polling has a higher bandwidth usage because it has to send lots of frequent requests. Streaming has a lower bandwidth usage because it only sends data when necessary
+4. **Applicability**: Streaming is better for applications that require real-time data delivery while polling is better for less time-sensitive data.

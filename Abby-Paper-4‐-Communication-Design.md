@@ -76,3 +76,66 @@ Based on these differences between polling and streaming, it makes the most sens
 2. **Complexity**: Streaming is more complicated to implement than polling because it requires more protocols like BLE notifications.
 
 # Implementation of the Communication System
+### startStreamingData()
+As soon as the connection between the application and the proximity communicator is made, the startStreamingData() function is called. This function takes a device object as its input, which in the case of this project would be the Proximity Communicator we want to monitor. 
+
+    const startStreamingData = async (device: Device) => {
+       if (device) {
+         device.monitorCharacteristicForService(
+           GLUCO_UUID,
+           GLUCO_RX_CHARACTERISTIC,
+           onglucoseRateUpdate
+         );
+       } else {
+         console.log("No Device Connected");
+       }
+     };
+
+The function first uses an if-statement to check if a device was indeed passed to the function and is properly connected to the application. If not, an error is logged that the device is not connected. If a device is properly connected, the device.monitorCharacteristicForService() function is called using the specified service UUID and RX UUID characteristic on the device to monitor for updates. This method enables the device (Proximity Communicator) to send updates automatically to the app whenever a new glucose reading is taken. Then, the onglucoseRateUpdate() function is executed each time new data is available, allowing the glucose data to be processed in real-time.
+
+### onglucoseRateUpdate()
+The onglucoseRateUpdate() function is used to decode the received data and update the new current glucose reading. The function first checks to see that the information from the Proximity Communicator was properly received. If not, an error logged and -1 is returned. If the data was received correctly, it is decoded using base64 from its ASCII format into binary format. This value is then used to update the current glucose reading using the setglucoseRate() function.
+
+     const onglucoseRateUpdate = (
+       error: BleError | null,
+       characteristic: Characteristic | null
+     ) => {
+       if (error) {
+         console.log(error);
+         return -1;
+       } else if (!characteristic?.value) {
+         console.log("No Data was recieved");
+         return -1;
+       }
+
+       const rawData = base64.decode(characteristic.value);
+       //console.log("rawData= ", rawData);
+
+       setglucoseRate(+rawData);
+     };
+
+### transmitData()
+In addition to continuously receiving data, the application needs to also be able to transmit data to the Proximity Communicator in order to initiate and enable different settings on the board. After pushing a button, the transmitData() function is called to send this data. This function also takes a device object as its input, which in the case of this project would be the Proximity Communicator. The function first checks that the device is properly connected. If so, it encodes the binary string, which is associated with a different mode of the board, using base64. Then, this encoded string is transmitted to the Proximity Communicator. If an error occurs in the transmission or no device is connected, an error is logged.
+
+     const transmitData = async (device: Device) => {
+       if (device && connectedDevice) {
+         try {
+           // Writing data to the characteristic
+           const disconnect = "1116";
+           const bytes = base64.encode(disconnect);
+           await device.writeCharacteristicWithoutResponseForService(
+             GLUCO_UUID,
+             GLUCO_TX_CHARACTERISTIC,
+             bytes
+           );
+
+           console.log(`Data transmitted: ${bytes}`);
+         } catch (error) {
+           console.log("Error transmitting data:", error);
+         }
+       } else {
+         console.log("No device connected or device is not ready.");
+       }
+     };
+
+Through the use of the startStreamingData() function and the transmitData() function, the application is able to communicate back and forth with the Proximity Communicator to collect glucose readings in real-time and set the Proximity Communicator to different settings.

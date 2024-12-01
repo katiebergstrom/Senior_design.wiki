@@ -12,6 +12,15 @@ Embedded into the circuitry of the glucose sensor is a current-to-frequency conv
 
 Then, the proximity communicator decodes the light signal back into its original glucose level form and stores this value in a file. The proximity communicator is connected via Bluetooth Low Energy (BLE) to an external device such as a smartphone, Ipad, or tablet. The proximity communicator is able to transmit the glucose level readings to the smart device in which the data is displayed in the form of a graph for the user to view and monitor.
 
+# Bluetooth Low Energy (BLE)
+Bluetooth Low Energy is a wireless communication designed for short range, low-power data transmission. BLE specifically targets applications that require ultra-low power and efficient connectivity, such as wearable healthcare devices, allowing these devices to run on small batteries for months at a time. Data communication in BLE uses a low energy radio to periodically send out signals in short bursts. A typical BLE case includes periodically turning on the radio, transferring or receiving a few bytes of data, and then turning off the radio and going back to sleep. This contrasts Classic Bluetooth use cases in which the radio is constantly on.
+
+## Classic Bluetooth vs Bluetooth Low Energy (BLE)
+BLE and Classic Bluetooth were both designed for wireless communication, but each targeted at different markets. Classic Bluetooth was designed for continuous connection, making it better for streaming applications like audio streaming and file transfers. Classic Bluetooth can handle large amounts of data, but it also consumes a lot of power. On the other hand, BLE was designed for low power consumption and is tailored for applications that require small, periodic data transfers. Additionally, Classic Bluetooth has a longer range of communication distance because it uses more power. The main differences between BLE and Classic Bluetooth are in power consumption, data throughput, and communication range.
+
+## Advantages and Limitations of BLE for CGMS
+adfadfa
+
 # The Communication Process Between the Proximity Communicator And The Smart Device
 Once the proximity communicator and the smart device have been connected and paired, they are able to wirelessly communicate with each other. Both devices need to be able to transmit data to and receive data from the other device. In order to design the most efficient and responsive system, it was important to research the difference between polling and streaming data transmission.
 

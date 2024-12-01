@@ -117,3 +117,12 @@ to use the data that was passed in from CGM.tsx. Then to plot it:
        />
 ```
 This is not the entire code for the component but it highlights the key lines. A point is added for each data pair passed through glucoseHistory. Also in the future it may be necessary to display graphs for much longer periods of history, but this code can be reused for the most part with only a few modifications. 
+
+## Additional App Modifications
+In the future more additions need to be added to our mobile application. Before I am able to add them, I need to do some research on React-Native and how to include different components.
+
+### Style
+In the future the app will need to have better style to each of the pages. Currently the style of each different view is created at the bottom of each screen. StyleSheet.create creates a styles object that holds all the style definitions for each screen. The styles are defined as JavaScript objects where each key corresponds to a class-like name, and the value is an object containing style properties. An advantage of creating style in this way is that centralized styles make the codebase easier to maintain and refactor. A container is created for each object that you can customize and design to display in the best way. For example, you could create a style for a button and a container in which you would define how the button should look. Even though every design is simple for now, it will be easy to change this look in the future without having to change much of the code. I will be able to just go into each style container and modify it that way. React native offers different visual libraries that can be used to keep the app looking similar throughout different screens. 
+
+### Display Different Graphs
+For example, a dropdown menu will need to be added to the main screen to display graphs of different time periods. To create a dropdown menu in React-Native, the react-native-picker-select library needs to be installed. This library allows for a customizable dropdown menu in which I can give the option for different time periods. Once a different one is selected, I will be able to display the corresponding graph component. An advantage of this is that I will easily be able to add different time periods as needs change throughout the duration of this project

@@ -62,3 +62,17 @@ Streaming is the process in which the server (the smart device) is continuously 
 2. **Data Latency**: Latency refers to the time it takes for data to travel across a network. Streaming provides data with a lower latency compared to polling because the data is sent immediately as it is updating. Polling has a higher latency because it requires the server to first send a request before the client sends its response.
 3. **Bandwidth Usage**: Bandwidth Usage refers to the amount of data transmitted over a network in a given period. Polling has a higher bandwidth usage because it has to send lots of frequent requests. Streaming has a lower bandwidth usage because it only sends data when necessary
 4. **Applicability**: Streaming is better for applications that require real-time data delivery while polling is better for less time-sensitive data.
+
+Based on these differences between polling and streaming, it makes the most sense to use streaming for the communication method between the Proximity Communicator and the application.
+
+## Advantages of Streaming for CGMs
+1. **Real-Time Data Delivery**: Streaming sends updates immediately when new glucose data is available. This is beneficial for real-time monitoring and alerting the patient quickly when glucose levels are too high or too low.
+2. **Lower Latency**: Data is transmitted immediately without having to wait for a request from the application. This ensures quick communication response times which is necessary for diabetes management as timely updates can improve one's outcome.
+3. **Efficient Bandwidth Usage**: Streaming eliminates redundant requests as it only sends data when necessary. Thus, it has a lower bandwidth consumption.
+4. **Power Efficiency**: Streaming conserves energy by minimizing unnecessary transmissions. This is beneficial in extended battery life as the Proximity Communicator needs to operate for weeks on small batteries. 
+
+## Limitations of Streaming for CGMs
+1. **Connection Management**: Streaming requires maintaining a constant connection between the client and the server. This may cause an increase in the usage of memory.
+2. **Complexity**: Streaming is more complicated to implement than polling because it requires more protocols like BLE notifications.
+
+# Implementation of the Communication System

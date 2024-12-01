@@ -13,4 +13,15 @@ Embedded into the circuitry of the glucose sensor is a current-to-frequency conv
 Then, the proximity communicator decodes the light signal back into its original glucose level form and stores this value in a file. The proximity communicator is connected via Bluetooth Low Energy (BLE) to an external device such as a smartphone, Ipad, or tablet. The proximity communicator is able to transmit the glucose level readings to the smart device in which the data is displayed in the form of a graph for the user to view and monitor.
 
 ### The Communication Process Between the Proximity Communicator And The Smart Device
-Once two BLE devices have been connected and paired, they are able to wirelessly communicate with each other.
+Once the proximity communicator and the smart device have been connected and paired, they are able to wirelessly communicate with each other. Both devices need to be able to transmit data to and receive data from the other device. In order to design the most efficient and responsive system, it was important to research the difference between polling and streaming data transmission.
+
+# Polling
+Polling is a transmission method in which the server (the smart device) periodically sends a request to the client (the proximity communicator) to send over new data. Once the client processes the request, it checks whether or not new data is available and sends a response back to the server. 
+
+# Streaming
+Streaming is the process in which the server (the smart device) is continuously looking for data being sent by the client (the proximity communicator). The client automatically pushes the new data to the server as soon as it is updated.
+
+# Key Differences Between Polling and Streaming
+1. **Communication Pattern**: In polling, the server makes a request to the client to pull any new data. In streaming, a more open communication system is set up in which the server is constantly on standby for the client to push over new data. The client is able to push data every time it gets an updated reading.
+2. **Data Latency**: Latency refers to the time it takes for data to travel across a network. Streaming provides data with a lower latency compared to polling because the data is sent immediately as it is updating. Polling has a higher latency because it requires the server to first send a request before the client sends its response.
+3. 

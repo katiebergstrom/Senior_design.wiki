@@ -30,6 +30,24 @@ BLE and Classic Bluetooth were both designed for wireless communication, but eac
 2. **Range Limitations**: Because BLE has a limited range, if the smart device is not within range of the Proximity Communicator, it will cause gaps or delays in the CGM readings.
 3. **Connection Stability**: BLE connections can occasionally disconnect due to environmental factors, movements, or range issues. Interferences with the connection can also cause gaps or delays in the CGM readings.
 
+# Overview of the Communication System
+The communication between the Proximity Communicator and the medical application on a smart device is the backbone of the CGM’s functionality. There are seven steps in this communication system that are all necessary for seamless communication:
+
+> **Step 1:** Turn on the Proximity Communicator and launch the medical application on a smart device.
+
+> **Step 2:** Ensure that Bluetooth is enabled on the medical application and use BLE to scan for the Proximity Communicator and pair it with the application.
+
+> **Step 3:** Initialize the Alignment Mode from the application. Once the Proximity Communicator receives the request for alignment from the application, it will initiate the alignment with the implanted sensor and send a “Done Signal” to the application when completed.
+
+> **Step 4:** Initiate the Start Reading Mode from the application which triggers the sensor to start taking glucose level readings.
+
+> **Step 5:** Real-time data is read, stored and displayed on the application. Every 3 minutes, a glucose level reading is taken and transmitted to the app where it is stored in a database and displayed visually on a graph for the user to see.
+
+> **Step 6:** A “Stop Signal” can be sent from the application to the Proximity Communicator to turn off the BLE. The Proximity Communicator will then run independently and store data in flash memory.
+
+> **Step 7:** Once the BLE is woken up again. It will immediately send all stored data in the flash memory to the application to be stored in a database and displayed on a graph.
+
+
 # Optimization Of The CGM Communication System
 Once the proximity communicator and the smart device have been connected and paired, they are able to wirelessly communicate with each other. Both devices need to be able to transmit data to and receive data from the other device. In order to design the most efficient and responsive system, it was important to research the difference between polling and streaming data transmission.
 

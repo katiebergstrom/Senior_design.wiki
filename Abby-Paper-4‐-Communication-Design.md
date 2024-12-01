@@ -19,18 +19,18 @@ Bluetooth Low Energy is a wireless communication designed for short range, low-p
 BLE and Classic Bluetooth were both designed for wireless communication, but each targeted at different markets. Classic Bluetooth was designed for continuous connection, making it better for streaming applications like audio streaming and file transfers. Classic Bluetooth can handle large amounts of data, but it also consumes a lot of power. On the other hand, BLE was designed for low power consumption and is tailored for applications that require small, periodic data transfers. Additionally, Classic Bluetooth has a longer range of communication distance because it uses more power. The main differences between BLE and Classic Bluetooth are in power consumption, data throughput, and communication range.
 
 ## Advantages of BLE for CGMs
-1. Low Power Consumption: The Proximity Communicator requires an extended battery life because its sensors need to operate for weeks on small batteries. BLE helps to extend this battery life and minimize the time needed to recharge or replace the Proximity Communicator.
-2. Low Latency: BLE is designed for low-latency communication, meaning the system minimizes the time taken for data to travel between the Proximity Communicator and the application. This allows for the glucose readings to reach the smart device almost immediately after being read from the sensor.
-3. Compact and Cost-Effective: BLE hardware modules are small and inexpensive. Because of the compact design of the Proximity Communicator, small hardware is necessary in order to fit the design size, and low cost hardware pieces are always a benefit.
-4. Efficient Data Transfer: BLE supports small, periodic data transmissions which are ideal for glucose readings. The CGM is generating readings every 3 minutes, thus the radio only needs to be turned on periodically to transmit the readings from the Proximity Communicator to the smart device.
-5. Compatibility: BLE is supported by almost all smartphones, tablets, and Ipads, making the CGM compatible with almost any smart device. This allows for seamless integration between the app and the Proximity Communicator.
+1. **Low Power Consumption**: The Proximity Communicator requires an extended battery life because its sensors need to operate for weeks on small batteries. BLE helps to extend this battery life and minimize the time needed to recharge or replace the Proximity Communicator.
+2. **Low Latency**: BLE is designed for low-latency communication, meaning the system minimizes the time taken for data to travel between the Proximity Communicator and the application. This allows for the glucose readings to reach the smart device almost immediately after being read from the sensor.
+3. **Compact and Cost-Effective**: BLE hardware modules are small and inexpensive. Because of the compact design of the Proximity Communicator, small hardware is necessary in order to fit the design size, and low cost hardware pieces are always a benefit.
+4. **Efficient Data Transfer**: BLE supports small, periodic data transmissions which are ideal for glucose readings. The CGM is generating readings every 3 minutes, thus the radio only needs to be turned on periodically to transmit the readings from the Proximity Communicator to the smart device.
+5. **Compatibility**: BLE is supported by almost all smartphones, tablets, and Ipads, making the CGM compatible with almost any smart device. This allows for seamless integration between the app and the Proximity Communicator.
 
 ## Limitations of BLE for CGMs
-1. Limited Data Throughput: While BLE is sufficient for sending small amounts of data like periodic glucose readings, it may struggle with transmitting larger amounts of data like diagnostic logs or firmware updates.
-2. Range Limitations: Because BLE has a limited range, if the smart device is not within range of the Proximity Communicator, it will cause gaps or delays in the CGM readings.
-3. Connection Stability: BLE connections can occasionally disconnect due to environmental factors, movements, or range issues. Interferences with the connection can also cause gaps or delays in the CGM readings.
+1. **Limited Data Throughput**: While BLE is sufficient for sending small amounts of data like periodic glucose readings, it may struggle with transmitting larger amounts of data like diagnostic logs or firmware updates.
+2. **Range Limitations**: Because BLE has a limited range, if the smart device is not within range of the Proximity Communicator, it will cause gaps or delays in the CGM readings.
+3. **Connection Stability**: BLE connections can occasionally disconnect due to environmental factors, movements, or range issues. Interferences with the connection can also cause gaps or delays in the CGM readings.
 
-# Efficiency In the CGM Communication Process
+# Optimization Of The CGM Communication System
 Once the proximity communicator and the smart device have been connected and paired, they are able to wirelessly communicate with each other. Both devices need to be able to transmit data to and receive data from the other device. In order to design the most efficient and responsive system, it was important to research the difference between polling and streaming data transmission.
 
 ## Polling

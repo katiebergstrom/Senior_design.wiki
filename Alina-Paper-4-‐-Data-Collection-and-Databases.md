@@ -16,6 +16,8 @@ My contribution to the project so far is built on technologies that simulate, pr
 * React Native: Powers the mobile application for real-time data visualization.
 * Matplotlib: Used during development to test and visualize simulated data.
 
+Although the current implementation uses simulated data, this project serves as a proof of concept for a fully integrated system. It demonstrates the potential for building a scalable, real-time application that can improve quality of life for individuals relying on continuous glucose monitoring.
+
 ## How Other Apps Collect and Store Data
 
 ## Simulating Glucose Data

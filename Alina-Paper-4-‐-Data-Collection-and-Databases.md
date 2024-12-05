@@ -10,11 +10,11 @@ Visualizing glucose trends with a React Native application.
 
 My contribution to the project so far is built on technologies that simulate, process, and visualize glucose data:
 
-Python: Computes the simulated data and back-end logic.
-SQLite: Serves as the database, where it is stored locally on a file-base system.
-Flask: Provides RESTful APIs to expose data to the front end.
-React Native: Powers the mobile application for real-time data visualization.
-Matplotlib: Used during development to test and visualize simulated data.
+* Python: Computes the simulated data and back-end logic.
+* SQLite: Serves as the database, where it is stored locally on a file-base system.
+* Flask: Provides RESTful APIs to expose data to the front end.
+* React Native: Powers the mobile application for real-time data visualization.
+* Matplotlib: Used during development to test and visualize simulated data.
 
 ## How Other Apps Collect and Store Data
 

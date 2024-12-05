@@ -2,7 +2,7 @@
 
 Our project focuses on creating a mobile application that integrates with a Continuous Glucose Monitor (CGM). The CGM tracks glucose levels in real time, providing insights for patients managing diabetes type 1. Due to hardware constraints, I implemented a simulation to mimic real-time data collection and processing.
 
-The key goals of this project include:
+The key goals of this project, more specifically working with data and databases, include:
 
 Simulating glucose data with Python.
 Using Flask APIs to connect the back end and front end.

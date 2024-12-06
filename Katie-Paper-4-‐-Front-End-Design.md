@@ -40,7 +40,7 @@ Snippet of example:
 Here we can see a navigation container is created around a `Drawer.Navigator` which originally routes the code to the Profile screen. Later this will be changed to route to the login screen first. Then we can see all the screens as `Drawer.Screen`, which makes it very easy to add new screens and incorporate into the project. This code continues to include all the screens we want the user to be able to navigate between. 
 
 ### Purpose of types.ts
-In TypeScript-based React Native projects, the types.ts file plays a crucial role in maintaining type safety and consistency throughout the application. It serves as a central location to define shared TypeScript types, interfaces, and type aliases that are used across various components and modules. By putting this information into a single file, types will be consistently applied throughout the app. In this project, the file is used for ensuring data integrity passed between screens. 
+In TypeScript-based React Native projects, the `types.ts` file plays a crucial role in maintaining type safety and consistency throughout the application. It serves as a central location to define shared TypeScript types, interfaces, and type aliases that are used across various components and modules. By putting this information into a single file, types will be consistently applied throughout the app. In this project, the file is used for ensuring data integrity passed between screens. 
 Types.ts is set up like this so far: 
 
 ```tsx

@@ -9,6 +9,8 @@ The overall flow:
 * Bluetooth connection
 * Home screen - with data, graph, and device battery level
 
+![](https://github.com/katiebergstrom/Senior_design/blob/Katie-branch/Blank%20diagram.png)
+
 ### Main Page Layout
 Since the page the user will be on the most in this application is the main page, it is important to detail what they will see on that page, and how it will be set up. In the top left hand corner there will be a 3 bar menu option where the user can navigate to other screens. On the other side of that the battery percentage of the connected device is displayed. This will be updated as every reading is sent from the device, since the device will send battery level. Below this will be the current glucose level, again updated every 3 minutes. Next to the glucose level there will be an arrow indicating the amount of change since the last reading. If it stays within a certain range an arrow pointing right is shown, if it increases by a certain amount a diagonal arrow pointing upwards is displayed, and if it decreases by a certain amount a diagonal arrow pointing downwards is displayed. Below this the user will see a dropdown menu option to display graphs of different time periods (last 3 hours of data, last 6 hours of data, last 12 hours of data, and last 24 hours of data). Then the chosen graph will be displayed and there is a button at the bottom of the screen to disconnect from the bluetooth device. 
 

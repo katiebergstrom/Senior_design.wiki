@@ -93,17 +93,17 @@ Based on these differences between polling and streaming, it makes the most sens
 # Communication Flow
 Once the app and the proximity communicator have gone through pairing and authentication, the communication flow can begin.
 
-Step 1: The user can set the proximity communicator to a specific mode such as streaming mode by clicking a button which transmits a unique code to the proximity communicator to start a specific program.
+> **Step 1:** The user can set the proximity communicator to a specific mode such as streaming mode by clicking a button which transmits a unique code to the proximity communicator to start a specific program.
 
-Step 2: Once streaming mode is activated on the proximity communicator, glucose readings are taken by the sensor and stored in a file on the proximity communicator in a tuple format (timestamp, glucose value, battery percentage).
+> **Step 2:** Once streaming mode is activated on the proximity communicator, glucose readings are taken by the sensor and stored in a file on the proximity communicator in a tuple format (timestamp, glucose value, battery percentage).
 
-Step 3: The proximity communicator encodes and transmits this tuple to the application.
+> **Step 3:** The proximity communicator encodes and transmits this tuple to the application.
 
-Step 4: The application receives the tuple, decodes the information, and stores this data in the database.
+> **Step 4:** The application receives the tuple, decodes the information, and stores this data in the database.
 
-Step 5: The graph is notified of new data, pulls this new data from the database, and plots in on a line graph.
+> **Step 5:** The graph is notified of new data, pulls this new data from the database, and plots in on a line graph.
 
-Step 6: The user can choose to disconnect the proximity communicator by clicking a disconnect button which transmits a unique code to turn off the BLE on the proximity communicator.
+> **Step 6:** The user can choose to disconnect the proximity communicator by clicking a disconnect button which transmits a unique code to turn off the BLE on the proximity communicator.
 
 
 # Implementation of the Communication System

@@ -10,7 +10,7 @@ Embedded into the circuitry of the glucose sensor is a current-to-frequency conv
 <img width="586" alt="Screenshot 2024-11-23 at 6 14 04 PM" src="https://github.com/user-attachments/assets/7ac0cd5e-e87b-4fce-93da-6854e47199b1">
 
 
-Then, the proximity communicator decodes the light signal back into its original glucose level form and stores this value in a file. The proximity communicator is connected via Bluetooth Low Energy (BLE) to an external device such as a smartphone, Ipad, or tablet. The proximity communicator is able to transmit the glucose level readings to the smart device in which the data is displayed in the form of a graph for the user to view and monitor.
+Then, the proximity communicator decodes the light signal back into its original glucose level form and stores this value in a file. The data is stored in a tuple format including the timestamp of when the reading was taken, the glucose level value, and the battery life of the proximity communicator. These tuples of data are stored for up to a week before being erased. The proximity communicator is connected via Bluetooth Low Energy (BLE) to an external device such as a smartphone, Ipad, or tablet. The proximity communicator is able to transmit the glucose level readings to the smart device in which the data is stored in a database and displayed in the form of a graph for the user to view and monitor.
 
 # Main Modules
 For designing this CGM system, we split up the system into 3 main modules:

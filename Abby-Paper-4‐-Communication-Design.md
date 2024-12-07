@@ -12,6 +12,21 @@ Embedded into the circuitry of the glucose sensor is a current-to-frequency conv
 
 Then, the proximity communicator decodes the light signal back into its original glucose level form and stores this value in a file. The proximity communicator is connected via Bluetooth Low Energy (BLE) to an external device such as a smartphone, Ipad, or tablet. The proximity communicator is able to transmit the glucose level readings to the smart device in which the data is displayed in the form of a graph for the user to view and monitor.
 
+# Main Modules
+For designing this CGM system, we split up the system into 3 main modules:
+1. Front End Development
+2. Communication Protocols
+3. Data Management
+
+### Front End
+The front end team, consisting of Katie Bergstrom and Ashik Samin, is responsible for the design and implementation of the visual aspects of the application. They are working on organizing the navigation of the application, the login system, and the visual display of the glucose readings on a graph. The front end team has to interact with the data management team to pull data from the database in order to graph a certain time range of glucose readings.
+
+### Communication Protocols
+The communication protocols team, consisting of Abby Horning and James Kiernan, is responsible for setting up and implementing BLE protocols. They are working on the scanning, pairing, and authentication between two bluetooth devices, as well as how to transmit and receive data between those two connected devices. Their work ensures that data is transferred and received efficiently and securely. The communication protocols team has to interact with the front end team to set up buttons allowing the user to connect the application with their proximity communicator as well as transmit codes from the application to put the proximity communicator in different modes such as alignment mode or streaming mode. The communication protocols team also has to interact with the data management team to store the received data in the database.
+
+### Data Management
+The data management team, consisting of Alina Sigdel and Santiago Vasquez, is responsible for handling and storing all data. They are working on building a database that can store a couple weeks worth of glucose readings. Their work ensures that data is properly stored in a way that it can be easily accessed by other modules in the application as well as ensures the data shared between the application and the proximity communicator are consistent and up-to-date. The data management team has to interact with the communication protocols team to add the received data into the database. They also have to interact with the front end team to display the stored data on a graph for the user to see.
+
 # Bluetooth Low Energy (BLE)
 Bluetooth Low Energy is a wireless communication designed for short range, low-power data transmission. BLE specifically targets applications that require ultra-low power and efficient connectivity, such as wearable healthcare devices, allowing these devices to run on small batteries for months at a time. Data communication in BLE uses a low energy radio to periodically send out signals in short bursts. A typical BLE case includes periodically turning on the radio, transferring or receiving a few bytes of data, and then turning off the radio and going back to sleep. This contrasts Classic Bluetooth use cases in which the radio is constantly on.
 

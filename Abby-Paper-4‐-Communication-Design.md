@@ -106,7 +106,7 @@ Once the app and the proximity communicator have gone through pairing and authen
 > **Step 6:** The user can choose to disconnect the proximity communicator by clicking a disconnect button which transmits a unique code to turn off the BLE on the proximity communicator.
 
 
-# Implementation of the Communication System On The Application Side
+# Implementation of the Communication System on the Application Side
 ### BLE Library **react-native-ble-plx**
 In order to implement the communication system on the application, we used the BLE library react-native-ble-plx. This library allows React Native applications to interact with BLE devices by handling tasks like scanning, connecting, reading/writing characteristics, and subscribing to notifications. This library is a powerful tool as it has cross-platform support, allowing it to work for both iOS and Android. This library aided in implementing the three main functions that handle data transmission and reception:
 

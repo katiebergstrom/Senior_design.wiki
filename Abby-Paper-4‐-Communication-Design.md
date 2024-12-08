@@ -63,7 +63,7 @@ The communication between the Proximity Communicator and the medical application
 > **Step 7:** Once the BLE is woken up again. It will immediately send all stored data in the flash memory to the application to be stored in a database and displayed on a graph.
 
 
-# Optimization Of The CGM Communication System
+# Optimization of the CGM Communication System
 Once the proximity communicator and the smart device have been connected and paired, they are able to wirelessly communicate with each other. Both devices need to be able to transmit data to and receive data from the other device. In order to design the most efficient and responsive system, it was important to research the difference between polling and streaming data transmission.
 
 ## Polling

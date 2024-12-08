@@ -106,9 +106,11 @@ Once the app and the proximity communicator have gone through pairing and authen
 > **Step 6:** The user can choose to disconnect the proximity communicator by clicking a disconnect button which transmits a unique code to turn off the BLE on the proximity communicator.
 
 
-# Implementation of the Communication System
+# Implementation of the Communication System On The Application Side
+In order to implement the communication system on the application, we used the BLE library react-native-ble-plx. This library allows React Native applications to interact with BLE devices by handling tasks like scanning, connecting, reading/writing characteristics, and subscribing to notifications. This library is a powerful tool as it has cross-platform support, allowing it to work for both iOS and Android. This library aided in implementing the three main functions that handle data transmission and reception:
+
 ### startStreamingData()
-As soon as the connection between the application and the proximity communicator is made, the startStreamingData() function is called. This function takes a device object as its input, which in the case of this project would be the Proximity Communicator we want to monitor. 
+As soon as the connection between the application and the proximity communicator is made, the startStreamingData() function is called. This function takes a device object as its input, which in the case of this project would be the Proximity Communicator we want to monitor.
 
     const startStreamingData = async (device: Device) => {
        if (device) {
@@ -122,7 +124,7 @@ As soon as the connection between the application and the proximity communicator
        }
      };
 
-The function first uses an if-statement to check if a device was indeed passed to the function and is properly connected to the application. If not, an error is logged that the device is not connected. If a device is properly connected, the device.monitorCharacteristicForService() function is called using the specified service UUID and RX UUID characteristic on the device to monitor for updates. This method enables the device (Proximity Communicator) to send updates automatically to the app whenever a new glucose reading is taken. Then, the onglucoseRateUpdate() function is executed each time new data is available, allowing the glucose data to be processed in real-time.
+The function first uses an if-statement to check if a device was indeed passed to the function and is properly connected to the application. If not, an error is logged that the device is not connected. If a device is properly connected, the device.monitorCharacteristicForService() function is called using the specified service UUID and RX UUID characteristic on the device to monitor for updates. The function monitorCharacteristicForService() is a built-in function from the BLE library react-native-ble-plx. This function enables the device (Proximity Communicator) to send updates automatically to the app whenever a new glucose reading is taken. Then, the onglucoseRateUpdate() function is executed each time new data is available, allowing the glucose data to be processed in real-time.
 
 ### onglucoseRateUpdate()
 The onglucoseRateUpdate() function is used to decode the received data and update the new current glucose reading. The function first checks to see that the information from the Proximity Communicator was properly received. If not, an error logged and -1 is returned. If the data was received correctly, it is decoded using base64 from its ASCII format into binary format. This value is then used to update the current glucose reading using the setglucoseRate() function.
@@ -145,8 +147,10 @@ The onglucoseRateUpdate() function is used to decode the received data and updat
        setglucoseRate(+rawData);
      };
 
+In the future, this function will also call store_db(), which is a function that will store the newly received tuple of data in the database.
+
 ### transmitData()
-In addition to continuously receiving data, the application needs to also be able to transmit data to the Proximity Communicator in order to initiate and enable different settings on the board. After pushing a button, the transmitData() function is called to send this data. This function also takes a device object as its input, which in the case of this project would be the Proximity Communicator. The function first checks that the device is properly connected. If so, it encodes the binary string, which is associated with a different mode of the board, using base64. Then, this encoded string is transmitted to the Proximity Communicator. If an error occurs in the transmission or no device is connected, an error is logged.
+In addition to continuously receiving data, the application needs to also be able to transmit data to the Proximity Communicator in order to initiate and enable different settings on the board. After pushing a button, the transmitData() function is called to send this data. This function also takes a device object as its input, which in the case of this project would be the Proximity Communicator. The function first checks that the device is properly connected. If so, it encodes the binary string, which is associated with a different mode of the board, using base64. This encoding step needs to occur because the BLE library react-native-ble-plx requires that data transmitted is encoded using base64. After the string is encoded, it is transmitted to the Proximity Communicator using the built-in function write.CharacteristicWithoutResponseForService(). If an error occurs in the transmission or no device is connected, an error is logged.
 
      const transmitData = async (device: Device) => {
        if (device && connectedDevice) {
@@ -169,4 +173,4 @@ In addition to continuously receiving data, the application needs to also be abl
        }
      };
 
-Through the use of the startStreamingData() function and the transmitData() function, the application is able to communicate back and forth with the Proximity Communicator to collect glucose readings in real-time and set the Proximity Communicator to different settings.
+Through the use of the startStreamingData() function, the onglucoseRateUpdate() function, and the transmitData() function, the application is able to communicate back and forth with the Proximity Communicator to collect glucose readings in real-time and set the Proximity Communicator to different settings.

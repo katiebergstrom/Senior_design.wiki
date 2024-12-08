@@ -5,7 +5,7 @@ The Glucowizzard™ is a small, needle-implantable glucose sensor which is wirel
  
 <img width="461" alt="Screenshot 2024-11-23 at 6 13 52 PM" src="https://github.com/user-attachments/assets/b24e58d7-71de-4684-b2ea-042fba274650">
 
-Embedded into the circuitry of the glucose sensor is a current-to-frequency converter which converts the glucose levels into a raw proportional frequency signal. Using electromagnetic radiation in the form of light, this raw frequency is transmitted to the proximity communicator which lies on top of the skin, directly above the implanted glucose sensor. More specifically, once the glucose levels are converted into a raw frequency signal, this frequency is encoded into light which is emitted by an LED and received in photodiodes attached to the proximity communicator. 
+Embedded into the circuitry of the glucose sensor is a current-to-frequency converter which converts the glucose levels into a raw proportional frequency signal. Using electromagnetic radiation in the form of light, this raw frequency is transmitted to the proximity communicator which lies on top of the skin, directly above the implanted glucose sensor. More specifically, once the glucose levels are converted into a raw frequency signal, this frequency signal is used to modulate the light emitted by an LED, which is then received in photodiodes attached to the proximity communicator.  
 
 <img width="586" alt="Screenshot 2024-11-23 at 6 14 04 PM" src="https://github.com/user-attachments/assets/7ac0cd5e-e87b-4fce-93da-6854e47199b1">
 

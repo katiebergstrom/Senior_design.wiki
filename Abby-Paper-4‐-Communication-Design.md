@@ -174,3 +174,15 @@ In addition to continuously receiving data, the application needs to also be abl
      };
 
 Through the use of the startStreamingData() function, the onglucoseRateUpdate() function, and the transmitData() function, the application is able to communicate back and forth with the Proximity Communicator to collect glucose readings in real-time and set the Proximity Communicator to different settings.
+
+
+# Works Cited
+https://novelbits.io/bluetooth-low-energy-ble-complete-guide/
+
+https://ieeexplore.ieee.org/document/7299421/metrics
+
+https://ieeexplore.ieee.org/document/8802132
+
+https://pmc.ncbi.nlm.nih.gov/articles/PMC3545049/#R9
+
+https://www.svix.com/resources/faq/polling-vs-streaming/

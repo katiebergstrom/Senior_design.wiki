@@ -164,3 +164,15 @@ Data Generation:
 * API Integration: A Flask API (```app.py```) retrieves the stored data from the database and exposes it in JSON format.
 * Visualization: The front-end application fetches the data using Axios and displays it as a live graph using React Native libraries.
 
+## Future Plans into Senior Design II
+
+Currently, the project uses React libraries like `react-chartjs-2` and `Chart.js` to display real-time glucose data in a web application. For a production-ready mobile app, we plan to migrate to **React Native-specific libraries** to leverage their compatibility with mobile platforms.
+
+### React Native Chart Libraries
+React Native Chart Kit:
+ * Library for creating responsive and interactive charts in React Native apps.
+ * Provides components for different types of charts, including a continuous line graph. 
+ * Optimized for mobile performance.
+
+### Connecting to the CGM Board
+To transition from simulated data to real-time glucose readings, the app will connect to a physical CGM board via Bluetooth Low Energy (BLE). The board will transmit glucose readings to the mobile device, which will then store the data in the local SQLite database.

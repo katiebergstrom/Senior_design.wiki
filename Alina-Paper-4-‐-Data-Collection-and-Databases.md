@@ -286,3 +286,6 @@ To transition from simulated data to real-time glucose readings, the app will co
 
 ## Works Cited
 [https://github.com/facebook/create-react-app](https://github.com/facebook/create-react-app)
+[https://axios-http.com/docs/intro](https://axios-http.com/docs/intro)
+[https://python-adv-web-apps.readthedocs.io/en/latest/flask.html](https://python-adv-web-apps.readthedocs.io/en/latest/flask.html)
+[https://pypi.org/project/Flask-Cors/](https://pypi.org/project/Flask-Cors/)

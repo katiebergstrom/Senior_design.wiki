@@ -113,12 +113,19 @@ The graph updates every few seconds to reflect the latest data in the database. 
 
 ## Libraries Used in this Project
 
-### Flask
+### Flask: A Python web framework used to build the back-end API for the project.
 #### Key Features:
+* Enables RESTful APIs to interact with the SQLite database.
+* Works with libraries like ```sqlite3``` for database interactions.
 #### Usage in Simulation:
-### Flask CORS
+* Provides an API endpoint (```/api/glucose_data```) to serve glucose readings in JSON format.
+* Converts database rows into dictionaries for compatibility with front-end libraries like Axios.
+### Flask CORS: A Flask extension that handles Cross-Origin Resource Sharing (CORS), enabling front-end applications to access back-end APIs running on different domains or ports.
 #### Key Features:
+* Simple configuration for allowing or blocking API access.
 #### Usage in Simulation:
+* Ensures the React Native app (running on a different origin) can fetch data from the Flask API without cross-origin issues.
+* Adds the ```CORS(app)``` line to allow API access from any front-end application.
 ### Axios
 Axios is a popular JavaScript library for making HTTP requests from a web browser or a Node.js server. It performs various operations, such as retrieving and sending data and handling responses. 
 #### Key Features:
@@ -127,19 +134,26 @@ Axios is a popular JavaScript library for making HTTP requests from a web browse
 #### Usage in Simulation:
 * Fetches JSON-formatted glucose data from the Flask API.
 * Updates the front-end graph dynamically as new rows are added to the database.
-### React-ChartJS-2
+### React-ChartJS-2: A library for Chart.js that integrates with React and React Native to create dynamic charts.
 #### Key Features:
 #### Usage in Simulation:
-### Chart.js
+* Displays a real-time line graph of glucose data in the app.
+* Dynamically updates the graph using the latest data fetched by Axios.
+### Chart.js: A JavaScript library for creating responsive and interactive charts.
 #### Key Features:
+* Supports multiple chart types.
+* Easy to integrate with front-end applications.
+* Provides animations and interactivity.
 #### Usage in Simulation:
+* Handles the core rendering of the glucose level graph within the React Native app.
+* Works with React-ChartJS-2 to generate real-time updates.
 
 ## Overall Workflow
 
 Data Generation:
 
-* The Python script (generate_data.py) runs continuously to generate and store new glucose readings in the SQLite database.
+* The Python script (```generate_data.py```) runs continuously to generate and store new glucose readings in the SQLite database.
 * Database Updates: Each new reading is inserted into the glucose_data table, simulating a continuous stream of real-time data.
-* API Integration: A Flask API (app.py) retrieves the stored data from the database and exposes it in JSON format.
+* API Integration: A Flask API (```app.py```) retrieves the stored data from the database and exposes it in JSON format.
 * Visualization: The front-end application fetches the data using Axios and displays it as a live graph using React Native libraries.
 

@@ -148,7 +148,7 @@ The onglucoseRateUpdate() function is used to decode the received data and updat
        setglucoseRate(+rawData);
      };
 
-In the future, this function will also call store_db(), which is a function that will store the newly received tuple of data in the database.
+In the future, this function will also call store_data(), which is a function that will store the newly received tuple of data in the database.
 
 ### transmitData()
 In addition to continuously receiving data, the application needs to also be able to transmit data to the Proximity Communicator in order to initiate and enable different settings on the board. After pushing a button, the transmitData() function is called to send this data. This function also takes a device object as its input, which in the case of this project would be the Proximity Communicator. The function first checks that the device is properly connected. If so, it encodes the binary string, which is associated with a different mode of the board, using base64. This encoding step needs to occur because the BLE library react-native-ble-plx requires that data transmitted is encoded using base64. After the string is encoded, it is transmitted to the Proximity Communicator using the built-in function write.CharacteristicWithoutResponseForService(). If an error occurs in the transmission or no device is connected, an error is logged.

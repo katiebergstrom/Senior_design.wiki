@@ -114,7 +114,11 @@ The graph updates every few seconds to reflect the latest data in the database. 
 ## Libraries Used in this Project
 
 ### Flask
+#### Key Features:
+#### Usage in Simulation:
 ### Flask CORS
+#### Key Features:
+#### Usage in Simulation:
 ### Axios
 Axios is a popular JavaScript library for making HTTP requests from a web browser or a Node.js server. It performs various operations, such as retrieving and sending data and handling responses. 
 #### Key Features:
@@ -124,7 +128,11 @@ Axios is a popular JavaScript library for making HTTP requests from a web browse
 * Fetches JSON-formatted glucose data from the Flask API.
 * Updates the front-end graph dynamically as new rows are added to the database.
 ### React-ChartJS-2
+#### Key Features:
+#### Usage in Simulation:
 ### Chart.js
+#### Key Features:
+#### Usage in Simulation:
 
 ## Overall Workflow
 

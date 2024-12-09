@@ -190,3 +190,7 @@ In the future the app will need to have better style to each of the pages. Curre
 
 ### Display Different Graphs
 For example, a dropdown menu will need to be added to the main screen to display graphs of different time periods. To create a dropdown menu in React-Native, the react-native-picker-select library needs to be installed. This library allows for a customizable dropdown menu in which I can give the option for different time periods. Once a different one is selected, I will be able to display the corresponding graph component. An advantage of this is that I will easily be able to add different time periods as needs change throughout the duration of this project
+
+### Sources
+https://reactnative.dev/docs/navigation
+https://commerce.nearform.com/open-source/victory-native/

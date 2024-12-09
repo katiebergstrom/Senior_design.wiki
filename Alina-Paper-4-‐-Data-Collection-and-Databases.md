@@ -103,40 +103,6 @@ The graph updates every few seconds to reflect the latest data in the database. 
 
 ## Overall Workflow
 
-Simulating Glucose Data and Filling the Database
-One of the critical aspects of our project is simulating glucose data to test and demonstrate the functionality of our Continuous Glucose Monitoring (CGM) system. This simulation allows us to populate the database with realistic data, which serves as the foundation for the visualizations and the API integration in the mobile app.
-
-Simulating Glucose Data
-To mimic real-world glucose fluctuations, a Python script generates synthetic data using random values within a biologically realistic range. This data includes:
-
-Timestamp: The time when the glucose level was recorded.
-Glucose Level: A value representing glucose in mg/dL.
-Device ID: A unique identifier for the simulated CGM device (e.g., "CGM123").
-The simulation continuously generates new rows every few seconds (e.g., every 5 seconds for testing, but ideally every 3 minutes for actual use). Each row is stored in the local SQLite database.
-
-Populating the Database
-The database (glucose_data.db) is designed with the following structure:
-
-id: A unique identifier for each row (auto-incremented).
-timestamp: The time the glucose reading was generated.
-glucose_level: The glucose reading in mg/dL.
-device_id: Identifies the device that generated the data.
-Here is a sample view of the generated data in JSON format, retrieved through a Flask API endpoint:
-
-
-
-This format shows individual glucose readings with their respective timestamps and device IDs, making it easy to process and display on the front end.
-
-Visualization of Simulated Data
-The real-time glucose data is visualized using a dynamic graph. For testing, Matplotlib is used to create a continuous data stream, which plots new glucose readings as they are added to the database. When integrated into the React application, a similar graph is rendered using a library like react-chartjs-2.
-
-Below is an example of a graph visualizing real-time glucose readings:
-
-
-
-The graph updates every few seconds to reflect the latest data in the database. The x-axis represents the time, while the y-axis represents glucose levels in mg/dL.
-
-Workflow
 Data Generation:
 
 * The Python script (generate_data.py) runs continuously to generate and store new glucose readings in the SQLite database.

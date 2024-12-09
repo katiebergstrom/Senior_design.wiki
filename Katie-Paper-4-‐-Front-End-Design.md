@@ -17,7 +17,7 @@ Since the page the user will be on the most in this application is the main page
 ![](https://github.com/katiebergstrom/Senior_design/blob/Katie-branch/Blank%20diagram%20(1).png) 
 
 ### Graph Functionality
-Before describing specific aspects of the graph, it is important to understand the overall page and functions that need to be supported. The graph should be able to read time from the device to display on the x axis. The interval will need to be adjusted based on the time period selected by the user, and time will need to be updated on the graph. The graph needs to be updated continuously as each new reading is taken, with both time and glucose level. It also needs to display different colored areas that represent low, good, and high areas for glucose levels to be in. The y axis representing glucose level should be a fixed interval. Below is a picture of an example graph with randomized data. 
+Before describing specific aspects of the graph, it is important to understand the overall page and functions that need to be supported. The graph should be able to read time from the device to display on the x axis. The interval will need to be adjusted based on the time period selected by the user, and time will need to be updated on the graph. The graph needs to be updated continuously as each new reading is taken, with both time and glucose level. It also needs to display different colored areas that represent low, good, and high areas for glucose levels to be in. The y axis representing glucose level should be a fixed interval. Below is a picture of an example graph with randomized data. Since this data is randomized, it is likely a lot more spread out than it would be for a human reading. For now the time is hardcoded starting at 12pm using a function to convert it to a label for the x axis, but this will change to just be the time read from the board. 
 
 ![](https://github.com/katiebergstrom/Senior_design/blob/Katie-branch/IMG_4796.jpg)
 
@@ -32,6 +32,56 @@ Another graph library in React Native I considered was react-native-gifted-chart
 
 ### Victory Native
 The original library I used for the basic hardcoded graph was victory-native. This library seems best for apps needing a high level of customization and responsiveness for visualizing data. It offers a line chart format as well which we need. There is a <VictoryArea> component of the victory library that would allow different colored area backgrounds for the chart. There are many customizations that can be added to the line chart as well. It seems this library will be best suitable for the project and offer the necessary capabilities. Upon creating the graph and testing, I also found that it will continuously update as new data points are read from the device, which is exactly what we need. It is able to create a scatter plot connected by a line, so the user can see each data point being read and the recent trend, using `<VictoryScatter>` and `<VictoryLine>`.
+
+## Graph Design
+Using Victory Native, there are different components that were used to design the graph to appear as it does above. There is a function `generateRandomData()` which simply generates 40 random data points within a certain range to display on the chart. I won't include the code for that since it is already replaced with reading the data from the board, and will eventually pull it from the database. I will just walk through the different components of Victory Native Library, and how they are used in the graph. 
+
+### VictoryChart
+VictoryChart is the main container for rendering a chart. It acts as the parent component for other chart components like axes, lines, and scatter points. In the code it is currently only used to set the domain for the x axis of the chart. This is hardcoded for now, but it may need to change depending on how the data looks from the board. 
+```tsx
+<VictoryChart domain={{ y: [50, 200] }}>
+```
+
+### VictoryLine
+VictoryLine is used to draw a continuous line that represents the dataset on the chart. In the code, this is currently used to draw the line connecting the data points. You can simply set the data to be the list of all glucoseData. Depending on how exactly the ranges will be set for high, even, and low glucose levels, I will potentially use this component as well to display the different colored areas. 
+```tsx
+<VictoryLine
+   style={{ data: { stroke: "#c43a31" } }} 
+   data={glucoseData}
+/>
+```
+
+### VictoryScatter
+VictoryScatter allows you to plot individual points on the chart. Each point will correspond to a data item from the dataset. In the above chart, these are the points displayed on the line. The points help to visually emphasize each glucose reading, and they can be set the same way as in VictoryLine. The size property controls the point size, and the style property gives the points the same red color as the line.
+```tsx
+<VictoryScatter
+      data={glucoseData}
+      size={3}
+      style={{ data: { fill: "#c43a31" } }} 
+/>
+```
+
+### VictoryAxis
+VictoryAxis is used to add both an x axis and a y axis in the chart. Then the axes can be used to display tick marks, labels, and custom formats. Since the y axis should represent the glucose rate, this can be set up using VictoryAxis. This component of Victory Native allows you to set the label for the axis, ticks, label for the ticks, and other design components we will need. Then the set up of the x axis is done in a similar way, but instead displays time in the format HH:MM. For now this is done using a function to convert time to the label, but this is hardcoded and will be changed to update with the time read from the board. 
+```tsx
+<VictoryAxis
+    dependentAxis
+    label="Glucose Rate (mg/dL)"
+    style={{
+        axisLabel: { padding: 35 },
+        ticks: { stroke: "grey", size: 5 },
+        tickLabels: { fontSize: 10 }
+     }}
+/>
+<VictoryAxis
+    tickFormat={(x: number) => convertToTimeLabel(x)} 
+    label="Time"
+    style={{
+        axisLabel: { padding: 25 },
+        tickLabels: { fontSize: 10 },
+    }}
+/>
+````
 
 ## Screen Navigation
 This application requires navigation between screens. This is done in React Native by using `@react-navigation`, which provides a straightforward navigation solution. It is able to present navigation patterns for both Android and iOS platforms. In order to understand how the app functions, it is important to understand the setup of navigation in code. 

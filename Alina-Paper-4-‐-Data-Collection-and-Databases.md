@@ -24,7 +24,7 @@ Health and fitness applications, including fitness trackers and medical device a
 
 ## Setting up a Local Database
 
-```
+```python
 def init_db():
     conn = sqlite3.connect('glucose_data.db')
     cursor = conn.cursor()
@@ -69,7 +69,7 @@ The simulated data includes:
 * Glucose Level: A randomly generated value between 70 and 180 mg/dL, representing typical glucose readings.
 * Device ID: A static identifier representing the glucose monitor (e.g., "CGM123").
 
-```
+```python
 init_db()
 
 def generate_fake_data():

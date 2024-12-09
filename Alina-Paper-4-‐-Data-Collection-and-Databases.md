@@ -106,12 +106,6 @@ The graph updates every few seconds to reflect the latest data in the database. 
 Data Generation:
 
 * The Python script (generate_data.py) runs continuously to generate and store new glucose readings in the SQLite database.
-* Database Updates:
-
-* Each new reading is inserted into the glucose_data table, simulating a continuous stream of real-time data.
-* API Integration:
-
-* A Flask API (app.py) retrieves the stored data from the database and exposes it in JSON format.
-* Visualization:
-
-* The front-end application fetches the data using Axios and displays it as a live graph using React Native libraries.
+* Database Updates: Each new reading is inserted into the glucose_data table, simulating a continuous stream of real-time data.
+* API Integration: A Flask API (app.py) retrieves the stored data from the database and exposes it in JSON format.
+* Visualization: The front-end application fetches the data using Axios and displays it as a live graph using React Native libraries.

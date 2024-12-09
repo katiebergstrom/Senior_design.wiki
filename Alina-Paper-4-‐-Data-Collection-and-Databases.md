@@ -283,3 +283,6 @@ React Native Chart Kit:
 
 ### Connecting to the CGM Board
 To transition from simulated data to real-time glucose readings, the app will connect to a physical CGM board via Bluetooth Low Energy (BLE). The board will transmit glucose readings to the mobile device, which will then store the data in the local SQLite database.
+
+## Works Cited
+[https://github.com/facebook/create-react-app](https://github.com/facebook/create-react-app)

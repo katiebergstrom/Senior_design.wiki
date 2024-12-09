@@ -113,14 +113,16 @@ The graph updates every few seconds to reflect the latest data in the database. 
 
 ## Libraries Used in this Project
 
-### Flask: A Python web framework used to build the back-end API for the project.
+### Flask
+A Python web framework used to build the back-end API for the project.
 #### Key Features:
 * Enables RESTful APIs to interact with the SQLite database.
 * Works with libraries like ```sqlite3``` for database interactions.
 #### Usage in Simulation:
 * Provides an API endpoint (```/api/glucose_data```) to serve glucose readings in JSON format.
 * Converts database rows into dictionaries for compatibility with front-end libraries like Axios.
-### Flask CORS: A Flask extension that handles Cross-Origin Resource Sharing (CORS), enabling front-end applications to access back-end APIs running on different domains or ports.
+### Flask CORS
+A Flask extension that handles Cross-Origin Resource Sharing (CORS), enabling front-end applications to access back-end APIs running on different domains or ports.
 #### Key Features:
 * Simple configuration for allowing or blocking API access.
 #### Usage in Simulation:
@@ -134,12 +136,17 @@ Axios is a popular JavaScript library for making HTTP requests from a web browse
 #### Usage in Simulation:
 * Fetches JSON-formatted glucose data from the Flask API.
 * Updates the front-end graph dynamically as new rows are added to the database.
-### React-ChartJS-2: A library for Chart.js that integrates with React and React Native to create dynamic charts.
+### React-ChartJS-2
+A library for Chart.js that integrates with React and React Native to create dynamic charts.
 #### Key Features:
+* Simplifies rendering charts in React applications.
+* Provides customizable chart types
+* Works well with React for real-time updates.
 #### Usage in Simulation:
 * Displays a real-time line graph of glucose data in the app.
 * Dynamically updates the graph using the latest data fetched by Axios.
-### Chart.js: A JavaScript library for creating responsive and interactive charts.
+### Chart.js
+A JavaScript library for creating responsive and interactive charts.
 #### Key Features:
 * Supports multiple chart types.
 * Easy to integrate with front-end applications.

@@ -111,6 +111,21 @@ Below is an example of a graph visualizing real-time glucose readings:
 
 The graph updates every few seconds to reflect the latest data in the database. The x-axis represents the time, while the y-axis represents glucose levels in mg/dL.
 
+## Libraries Used in this Project
+
+### Flask
+### Flask CORS
+### Axios
+Axios is a popular JavaScript library for making HTTP requests from a web browser or a Node.js server. It performs various operations, such as retrieving and sending data and handling responses. 
+#### Key Features:
+* Enables communication between React/React Native and Flask APIs.
+* Allows GET requests to fetch glucose data from the back-end.
+#### Usage in Simulation:
+* Fetches JSON-formatted glucose data from the Flask API.
+* Updates the front-end graph dynamically as new rows are added to the database.
+### React-ChartJS-2
+### Chart.js
+
 ## Overall Workflow
 
 Data Generation:
@@ -119,3 +134,4 @@ Data Generation:
 * Database Updates: Each new reading is inserted into the glucose_data table, simulating a continuous stream of real-time data.
 * API Integration: A Flask API (app.py) retrieves the stored data from the database and exposes it in JSON format.
 * Visualization: The front-end application fetches the data using Axios and displays it as a live graph using React Native libraries.
+

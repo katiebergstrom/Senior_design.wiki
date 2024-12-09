@@ -99,6 +99,115 @@ The database ```glucose_data.db``` is designed with the following structure:
 * glucose_level
 * device_id
 
+## Creating App.py Using Flask
+
+```python
+from flask import Flask, jsonify, request
+from flask_cors import CORS
+import sqlite3
+from datetime import datetime, timedelta
+
+# Goal: Expose the database content as a RESTful API to the front-end application.
+
+app = Flask(__name__)
+CORS(app)  # Enable CORS for cross-origin requests
+
+db_path = 'glucose_data.db' 
+
+def dict_factory(cursor, row):
+    """
+    Convert database rows into dictionaries.
+    """
+    d = {}
+    for idx, col in enumerate(cursor.description):
+        d[col[0]] = row[idx]
+    return d
+
+@app.route('/api/glucose_data/latest', methods=['GET']) #http://127.0.0.1:5000/api/glucose_data/latest
+def get_latest_data():
+    """
+    Fetch the latest glucose data from the database and return it as JSON.
+    """
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = dict_factory
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM glucose_data ORDER BY id DESC LIMIT 1")
+    row = cursor.fetchone()
+    conn.close()
+
+    if row:
+        return jsonify(row)
+    else:
+        return jsonify({'message': 'No data available'}), 404
+
+@app.route('/api/glucose_data/all', methods=['GET']) #http://127.0.0.1:5000/api/glucose_data/all
+def get_all_data():
+    """
+    Fetch all glucose data from the database and return it as JSON.
+    """
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = dict_factory
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM glucose_data ORDER BY timestamp ASC")
+    rows = cursor.fetchall() 
+    conn.close()
+
+    if rows:
+        return jsonify(rows)  # Return all rows in JSON format
+    else:
+        return jsonify({'message': 'No data available'}), 404
+
+@app.route('/api/glucose_data/add', methods=['POST']) 
+def add_data():
+    """
+    Add a new glucose reading to the database via POST request.
+    The request should include JSON data with `timestamp`, `glucose_level`, and `device_id`.
+    """
+    data = request.json
+    timestamp = data.get('timestamp')
+    glucose_level = data.get('glucose_level')
+    device_id = data.get('device_id')
+
+    if not timestamp or not glucose_level or not device_id:
+        return jsonify({'message': 'Invalid data format'}), 400
+
+    conn = sqlite3.connect(db_path)
+    cursor = conn.cursor()
+    cursor.execute('''
+        INSERT INTO glucose_data (timestamp, glucose_level, device_id)
+        VALUES (?, ?, ?)
+    ''', (timestamp, glucose_level, device_id))
+    conn.commit()
+    conn.close()
+
+    return jsonify({'message': 'Data added successfully'}), 201
+
+@app.route('/api/glucose_data/last_hours', methods=['GET'])
+def get_last_hours_data():
+    """
+    Fetch glucose data from the last specified number of hours.
+    Pass `hours` as a query parameter (default is 2 hours).
+    """
+    hours = request.args.get('hours', default=2, type=int)
+    cutoff = datetime.now() - timedelta(hours=hours)
+    cutoff_str = cutoff.strftime("%Y-%m-%d %H:%M:%S")
+
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = dict_factory
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM glucose_data WHERE timestamp >= ?", (cutoff_str,))
+    rows = cursor.fetchall()
+    conn.close()
+
+    if rows:
+        return jsonify(rows)
+    else:
+        return jsonify({'message': 'No data available for the specified time range'}), 404
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
 Here is a sample view of the generated data in JSON format, retrieved through a Flask API endpoint:
 
 ![image](https://github.com/user-attachments/assets/18449930-89d0-4de1-86aa-5a68f56aab54)

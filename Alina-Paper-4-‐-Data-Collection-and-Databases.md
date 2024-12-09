@@ -89,7 +89,4 @@ if __name__ == "__main__":
     print("Starting data generation...")
     generate_fake_data()
 ```
-
-## Technical Stack
-
-## 
+![image](https://github.com/user-attachments/assets/94893455-bbd9-4dad-b374-1b485a148300)

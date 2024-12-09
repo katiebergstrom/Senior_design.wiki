@@ -91,6 +91,16 @@ if __name__ == "__main__":
 ```
 ![image](https://github.com/user-attachments/assets/68ac9118-a0c9-4a47-b633-b83911b567eb)
 
+### Populating the Database
+The database ```glucose_data.db``` is designed with the following structure:
+
+* id
+* timestamp
+* glucose_level
+* device_id
+
+Here is a sample view of the generated data in JSON format, retrieved through a Flask API endpoint:
+
 ![image](https://github.com/user-attachments/assets/18449930-89d0-4de1-86aa-5a68f56aab54)
 
 The real-time glucose data is visualized using a dynamic graph. For testing, Matplotlib is used to create a continuous data stream, which plots new glucose readings as they are added to the database. When integrated into the React application, a similar graph is rendered using a library like react-chartjs-2.

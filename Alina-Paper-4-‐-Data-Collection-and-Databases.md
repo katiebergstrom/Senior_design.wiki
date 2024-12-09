@@ -99,7 +99,9 @@ The database ```glucose_data.db``` is designed with the following structure:
 * glucose_level
 * device_id
 
-## Creating App.py Using Flask
+### Creating App.py Using Flask
+
+In this section, I will be explaining the functionality of the app.py file, which uses Flask to expose the contents of the SQLite database as a RESTful API to the front-end application. This file is critical to the entire project because it bridges the back-end database with the front-end visualization tools, making the glucose data dynamic and real-time.
 
 ```python
 from flask import Flask, jsonify, request
@@ -330,13 +332,8 @@ export default App;
 ## Libraries Used in this Project
 
 ### Flask
-A Python web framework used to build the back-end API for the project.
-#### Key Features:
-* Enables RESTful APIs to interact with the SQLite database.
-* Works with libraries like ```sqlite3``` for database interactions.
-#### Usage in Simulation:
-* Provides an API endpoint (```/api/glucose_data```) to serve glucose readings in JSON format.
-* Converts database rows into dictionaries for compatibility with front-end libraries like Axios.
+Flask is a lightweight Python web framework that is used in this project to develop the backend API for handling glucose monitoring data. It provides easy interaction between the SQLite database and the frontend application. Among its key features is the possibility to create RESTful API endpoints, such as /api/glucose_data, serving data in JSON format. This is to ensure the JSON data it produces is easily consumable by frontend libraries, such as Axios, to update the data in real-time within an application. The Flask application integrates well with sqlite3, a library that uses the SQLite database to query and manage glucose data. Also, with Flask-CORS added, it ensures that requests, originating from a different origin than this API, like a React or React Native app, are able to access this API with no problems caused by cross-origin resource sharing. The compatibility of Flask, SQLite, and the frontend together provides an efficient and reliable data pipeline for the glucose monitoring system.
+
 ### Flask CORS
 A Flask extension that handles Cross-Origin Resource Sharing (CORS), enabling front-end applications to access back-end APIs running on different domains or ports.
 #### Key Features:

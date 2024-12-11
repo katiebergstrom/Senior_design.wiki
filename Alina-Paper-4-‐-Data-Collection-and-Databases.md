@@ -377,7 +377,7 @@ React Native Chart Kit:
 To transition from simulated data to real-time glucose readings, the app will connect to a physical CGM board via Bluetooth Low Energy (BLE). The board will transmit glucose readings to the mobile device, which will then store the data in the local SQLite database.
 
 ## Works Cited
-[https://github.com/facebook/create-react-app](https://github.com/facebook/create-react-app)
-[https://axios-http.com/docs/intro](https://axios-http.com/docs/intro)
-[https://python-adv-web-apps.readthedocs.io/en/latest/flask.html](https://python-adv-web-apps.readthedocs.io/en/latest/flask.html)
-[https://pypi.org/project/Flask-Cors/](https://pypi.org/project/Flask-Cors/)
+1. [https://github.com/facebook/create-react-app](https://github.com/facebook/create-react-app)
+2. [https://axios-http.com/docs/intro](https://axios-http.com/docs/intro)
+3. [https://python-adv-web-apps.readthedocs.io/en/latest/flask.html](https://python-adv-web-apps.readthedocs.io/en/latest/flask.html)
+4. [https://pypi.org/project/Flask-Cors/](https://pypi.org/project/Flask-Cors/)

@@ -222,6 +222,14 @@ Below is an example of a graph visualizing real-time glucose readings:
 
 The graph updates every few seconds to reflect the latest data in the database. The x-axis represents the time, while the y-axis represents glucose levels in mg/dL.
 
+## RESTful APIs
+
+A RESTful API is an architectural style of building web services that allows communication between client and server applications over the internet. RESTful APIs rely on HTTP protocols and are designed to be easy to use. They usually implement the HTTP methods of GET, POST, PUT, and DELETE for the purpose of doing CRUD operations on resources, usually JSON objects. Every resource is uniquely identified by an URL or an endpoint, which would enable the developer to programmatically get or change some data.
+
+This simulation is a RESTful API implemented with Flask, which is a web framework written in Python. It acts as an intermediary between the backend SQLite database and the React frontend, transferring data between them. The Flask application exposes several API endpoints. For example, /api/glucose_data/all returns all glucose readings, while /api/glucose_data/latest returns the latest reading. These APIs return data in JSON format, hence the frontend can parse it easily and show the information dynamically.
+
+For example, the GET request to /api/glucose_data/all pulls all rows from the database and converts them into a JSON format utilized by the frontend to render a real time graph of glucose levels. API also supports an endpoint for POST requests at /api/glucose_data/add for adding new data into the database.
+
 ## Libraries Used in this Project
 
 ### Flask

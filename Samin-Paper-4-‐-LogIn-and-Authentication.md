@@ -84,3 +84,4 @@ The command installs the two dependencies that are basically required by React N
 ### 4. Create Firebase project:
 In order  to use firebase services we need to create an account with firebase and create a project with firebase on the firebase website. In my case I named the project app2. We can create a project depending on what platform one might use. So, for the login system I did it for the web as it is both android and ios compatible.
 
+![Screenshot 2024-12-11 010802](https://github.com/user-attachments/assets/3ca6ccd6-5786-4e09-b6f5-b3f0694daf12)

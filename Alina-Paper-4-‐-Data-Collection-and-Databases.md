@@ -335,38 +335,24 @@ export default App;
 Flask is a lightweight Python web framework that is used in this project to develop the backend API for handling glucose monitoring data. It provides easy interaction between the SQLite database and the frontend application. Among its key features is the possibility to create RESTful API endpoints, such as /api/glucose_data, serving data in JSON format. This is to ensure the JSON data it produces is easily consumable by frontend libraries, such as Axios, to update the data in real-time within an application. The Flask application integrates well with sqlite3, a library that uses the SQLite database to query and manage glucose data. Also, with Flask-CORS added, it ensures that requests, originating from a different origin than this API, like a React or React Native app, are able to access this API with no problems caused by cross-origin resource sharing. The compatibility of Flask, SQLite, and the frontend together provides an efficient and reliable data pipeline for the glucose monitoring system.
 
 ### Flask CORS
-A Flask extension that handles Cross-Origin Resource Sharing (CORS), enabling front-end applications to access back-end APIs running on different domains or ports.
-#### Key Features:
-* Simple configuration for allowing or blocking API access.
-#### Usage in Simulation:
-* Ensures the React Native app (running on a different origin) can fetch data from the Flask API without cross-origin issues.
-* Adds the ```CORS(app)``` line to allow API access from any front-end application.
+The Flask CORS extension is important, as it makes it easy for the backend API and the frontend application to work cohesively, even on different domains or ports. In this case, Flask CORS will allow the API requests from the React Native app or any other front-end application, not to be blocked because of cross-origin restrictions. With this simple line of code, CORS is enabled, meaning the Flask server will now be accessible to any front-end framework, whether it's React Native or React.js, without causing any interruptions in exchanging data.
+
+This extension plays an important role in the simulation as it ensures communication between the Flask API and the React application. This will enable the React Native app to fetch live glucose data from the Flask API and display it in graphical form. Without CORS, such API requests would have been blocked by the browsers through cross-origin policies and therefore could not have been integrated with the front-end. The flexibility of Flask CORS also allows the developers to configure which origins are allowed to access the API, hence further controlling and securing the same. For the purpose of this project, enabling CORS through CORS(app) allows access from any front-end team member's environment.
+
 ### Axios
-Axios is a popular JavaScript library for making HTTP requests from a web browser or a Node.js server. It performs various operations, such as retrieving and sending data and handling responses. 
-#### Key Features:
-* Enables communication between React/React Native and Flask APIs.
-* Allows GET requests to fetch glucose data from the back-end.
-#### Usage in Simulation:
-* Fetches JSON-formatted glucose data from the Flask API.
-* Updates the front-end graph dynamically as new rows are added to the database.
+Axios is a popular JavaScript library that allows making HTTP requests from web browsers or Node.js environments. It fills in the communication gap between the frontend and backend applications by handling operations like fetching data from APIs, sending data to servers, and managing API responses. Axios is very helpful for this project because it enables easy communication between the Flask backend and the React or React Native frontend.
+
+Axios will fetch glucose data, in JSON format, from the Flask API. It sends a GET request to endpoints like /api/glucose_data/all and returns the structured glucose readings stored on the SQLite database. This then generates graphing in real time on the frontend. Axios also fetches the data periodically and doesn't interfere with ongoing operations performed by the user. If new rows have been inserted into the database, that would show on this graph as well.
+
 ### React-ChartJS-2
-A library for Chart.js that integrates with React and React Native to create dynamic charts.
-#### Key Features:
-* Simplifies rendering charts in React applications.
-* Provides customizable chart types
-* Works well with React for real-time updates.
-#### Usage in Simulation:
-* Displays a real-time line graph of glucose data in the app.
-* Dynamically updates the graph using the latest data fetched by Axios.
+react-chartjs-2 is a Chart.js library created to work with the React and React Native applications that demand dynamic and interactive chart building. It wraps different kinds of graphs, like line graphs and many more with a React-specific interface that is easy to use. React-ChartJS-2 is good for real-time applications, so visualizations could be updated dynamically in an active manner.
+
+In this simulation, React-ChartJS-2 is used to display a line graph in real time for glucose data. The library works with Axios to dynamically update the graph as new data points are fetched from the Flask API. The flexibility of the library allows customization of chart labels, axes, and visual styles to ensure that the graph is both functional and aligned with the application's requirements. For example, glucose levels are updated every three minutes, which reflects directly into the chart.
+
 ### Chart.js
-A JavaScript library for creating responsive and interactive charts.
-#### Key Features:
-* Supports multiple chart types.
-* Easy to integrate with front-end applications.
-* Provides animations and interactivity.
-#### Usage in Simulation:
-* Handles the core rendering of the glucose level graph within the React Native app.
-* Works with React-ChartJS-2 to generate real-time updates.
+Chart.js is a JavaScript library used for designing responsive, interactive, and well displayed charts on both web and mobile applications. It is versatile with the ability to support numerous chart types, to integrate into any frontend framework, like React or React Native. Chart.js provides smooth animations and interactivity for a well designed user experience.
+
+Chart.js is responsible for rendering the graph of glucose levels in this application. With React-ChartJS-2-a wrapper for Chart.js for React to enact seamless display in real-time for glucose data. When new rows are inserted into the SQLite database, the graph updates in real time to reveal the trends of glucose levels in a very intuitive and clear way to the user. This integration keeps the application responsive and visually informative.
 
 ## Overall Workflow
 

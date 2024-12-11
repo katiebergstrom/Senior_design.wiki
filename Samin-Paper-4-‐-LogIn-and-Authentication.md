@@ -52,12 +52,35 @@ Firebase is a platform developed by Google that provides a suite of tools for bu
 
 At first, we set up a new React Native project with the following steps:
 
-## 1. We first create a React Native project using the command:
+### 1. We first create a React Native project using the command:
 
-```bash
+```
 npx create-expo-app [name] -t expo-template-blank-typescript
 
+```
 This creates a blank expo app with typescript. npx runs the tool without globally installing it, ensuring you use the latest version. 
 
+### 2. Then we need to install firebase in order to implement authentication for the login system:
+```
+npx expo install firebase
+```
+**expo install:**
+This is an Expo-specific command for installing dependencies.It automatically selects compatible versions of the library (in this case, Firebase) to work seamlessly with your project's Expo SDK version.
 
+**Firebase:** 
+Refers to the Firebase JavaScript SDK. This library allows you to connect your app to Firebase's backend services.
+
+### 3. We need to install the firebase dependencies that will allow us work with firebase and navigate our pages from log in to some other page
+```
+npm install @react-navigation/native @react-navigation/native-stack
+```
+The command installs the core navigation library and the stack navigator module for React Native applications. These libraries allow one to implement stack-based navigation that enables smooth transitions between screens, such as the login, signup, and main application interface. In a login system, the structure would ensure that users remain on-screen, either unauthenticated on the login screen, routing them to the main interface upon login. Structuring screens in a stack, this system of navigation provides intuition to the flow that might enable users to move across different screens seamlessly while maintaining flow logically and an intuitive, user-friendly app experience.
+Then we run this command ,
+```
+npx expo install react-native-screens react-native-safe area-context
+```
+The command installs the two dependencies that are basically required by React Navigation to work as expected in a React Native app. The library react-native-screens improves performance, using native views for navigation, hence reducing memory usage and smoothing transitions between screens. The react-native-safe-area-context library will make sure the app content respects safe areas on the device by not overlapping the status bar, navigation bar, or screen notches. These libraries are very important in making a smooth and articulate-looking navigation system, let alone in the login system, where screens like login, signup, and the main interface need to portray properly on different devices, thus providing a smooth experience for the user.
+
+### 4. Create Firebase project:
+In order  to use firebase services we need to create an account with firebase and create a project with firebase on the firebase website. In my case I named the project app2. We can create a project depending on what platform one might use. So, for the login system I did it for the web as it is both android and ios compatible.
 

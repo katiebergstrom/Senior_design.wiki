@@ -1,5 +1,6 @@
 # Introduction
 Accurate and timely glucose monitoring is essential for effective diabetes management. Continuous Glucose Monitoring (CGM) systems have transformed diabetes care by utilizing real-time data, enabling users to take proactive control of their health. However, for such systems to be secure, user-specific, and reliable, personalized accounts are critical. A secure login system forms the backbone of this personalization, ensuring that each user can access their data privately and accurately.
+
 This document introduces the implementation of a secure login system, a very important feature for applications handling sensitive health information. This system, based on Firebase Authentication, will help users log in securely to receive personalized glucose monitoring data. The introduction here outlines the importance of secure authentication in health applications and provides an overview approach to how this might look within our project.
 
 # Objectives of the Login System

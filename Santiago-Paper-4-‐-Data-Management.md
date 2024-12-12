@@ -63,7 +63,7 @@ Device Information
 This schema allows for scalable management of glucose readings and user data. 
 ## Query Functions
 
-Query functions allow for interaction and manipulation of data stored in a database. By using query functions, applications can efficiently request and manage data from a database based on specific metrics. These functions lay the foundation for smooth and optimized communication between the app and the database. Query functions 
+Query functions allow for interaction and manipulation of data stored in a database. By using query functions, applications can efficiently request and manage data from a database based on specific metrics. These functions lay the foundation for smooth and optimized communication between the app and the database.
 
 1. Insert Glucose Reading
 

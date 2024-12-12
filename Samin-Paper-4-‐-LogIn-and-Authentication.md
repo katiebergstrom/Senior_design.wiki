@@ -1,6 +1,6 @@
 # Introduction
-Accurate and timely monitoring of glucose is very much essential for the proper management of diabetes. Using real-time data has redefined diabetes care with CGM systems, hence enabling users to be proactive in their health management. We are able to seamlessly communicate between the device and the app to send and receive information in real time.
-The below represents my implementation of the login system-a pretty important part in any application that deals with private user data. This system, based on Firebase Authentication, will help users log in securely to receive personalized glucose monitoring data. The introduction here outlines the importance of secure authentication in health applications and provides an overview approach to how this might look within our project.
+Accurate and timely glucose monitoring is essential for effective diabetes management. Continuous Glucose Monitoring (CGM) systems have transformed diabetes care by utilizing real-time data, enabling users to take proactive control of their health. However, for such systems to be secure, user-specific, and reliable, personalized accounts are critical. A secure login system forms the backbone of this personalization, ensuring that each user can access their data privately and accurately.
+This document introduces the implementation of a secure login system, a very important feature for applications handling sensitive health information. This system, based on Firebase Authentication, will help users log in securely to receive personalized glucose monitoring data. The introduction here outlines the importance of secure authentication in health applications and provides an overview approach to how this might look within our project.
 
 # Objectives of the Login System
 
@@ -57,14 +57,14 @@ At first, setting up a new React Native project is necessary. The steps are as f
 npx create-expo-app [name] -t expo-template-blank-typescript
 
 ```
-This creates a blank expo app with typescript. npx runs the tool without globally installing it, ensuring you use the latest version. 
+This creates a blank expo app with typescript. npx runs the tool without globally installing it, ensuring the latest version. 
 
 ### 2. Then install firebase in order to implement authentication for the login system:
 ```
 npx expo install firebase
 ```
 **expo install:**
-This is an Expo-specific command for installing dependencies. It automatically selects compatible versions of the library (in this case, Firebase) to work seamlessly with your project's Expo SDK version.
+This is an Expo-specific command for installing dependencies. It automatically selects compatible versions of the library (in this case, Firebase) to work seamlessly with the project's Expo SDK version.
 
 **Firebase:** 
 Refers to the Firebase JavaScript SDK. This library allows one to connect the app to Firebase's backend services.
@@ -89,18 +89,18 @@ In order  to use firebase services, creating a firebase account and making a pro
 ![Screenshot 2024-12-11 011138](https://github.com/user-attachments/assets/92acf188-88e6-4235-834c-f88440fdca61)
 
 
-This configuration is provided by Firebase to initialize and connect your application to the specific Firebase project you created in the Firebase console. It establishes a link between your app and Firebase's backend services (such as Authentication, Firestore, Realtime Database, or Cloud Storage) by using the project-specific credentials provided in the firebaseConfig object. Without this setup, your app cannot use any Firebase features because it wouldn't know which Firebase project to interact with.
+This configuration is provided by Firebase to initialize and connect the application to the specific Firebase project created in the Firebase console. It establishes a link between the app and Firebase's backend services (such as Authentication, Firestore, Realtime Database, or Cloud Storage) by using the project-specific credentials provided in the firebaseConfig object. Without this setup, the cannot use any Firebase features because it wouldn't know which Firebase project to interact with.
 
 * **Firebase Config:**  
-  * The code initializes Firebase in your app using the `initializeApp` function from the `firebase/app` package.  
+  * The code initializes Firebase in the app using the `initializeApp` function from the `firebase/app` package.  
   * Firebase Configuration Object (`firebaseConfig`):  
-  * This object contains the unique credentials and identifiers for your Firebase project:  
-    * `apiKey`: The API key for your Firebase project, used to authenticate requests.  
+  * This object contains the unique credentials and identifiers for the Firebase project:  
+    * `apiKey`: The API key for the Firebase project, used to authenticate requests.  
     * `authDomain`: The domain for Firebase Authentication, enabling login and other authentication services.  
-    * `projectId`: A unique identifier for your Firebase project.  
-    * `storageBucket`: Specifies the URL of your Firebase Storage bucket, used for storing files.  
+    * `projectId`: A unique identifier for the Firebase project.  
+    * `storageBucket`: Specifies the URL of the Firebase Storage bucket, used for storing files.  
     * `messagingSenderId`: Identifies the sender for Firebase Cloud Messaging.  
-    * `appId`: A unique identifier for your specific app in the Firebase ecosystem.
+    * `appId`: A unique identifier for the specific app in the Firebase ecosystem.
 
 This snippet should be included in the project (typically in a file like `FirebaseConfig.ts`) to initialize Firebase and enable its features, such as Authentication, Firestore, or Realtime Database etc.
 
@@ -347,7 +347,7 @@ While Firebase provides robust security features, there are some potential pitfa
 
 # Future Expandability
 
-Now that the app works and it is evident how secure it is through firebase. For the purpose of the senior design project reusing components of the log in system will be crucial. The team members need to be able to implement the login system themselves if they need to and then route their own pages after. The login system, albeit simple, can be sometimes tricky to implement if you don't have knowledge of how the app.tsx works. The existing login system is designed to be modular and easy to expand, allowing developers to repurpose the structure for future use cases. The navigation logic in *`App.tsx`* is central to this flexibility, as it uses React Navigation to manage routes dynamically based on the user's authentication state. Specifically, the *`Stack.Navigator` in `App.tsx`* defines the flow of screens, such as directing users to the `Login` screen when unauthenticated and to the *`InsideLayout`* when authenticated. To replace the "List" page with a user information page, developers can modify the *`InsideLayout`* function by swapping the *`List`* component with a user information component. For instance, they can replace *`<InsideStack.Screen name="My todos" component={List} />`* with *`<InsideStack.Screen name="User Info" component={UserInfo} />`.* This approach makes it easy to route users to any new page by simply adding or modifying the *`Stack.Screen`* definitions in *`App.tsx`*, ensuring seamless integration of new features while maintaining the core authentication flow.
+Now that the app works and it is evident how secure it is through firebase. For the purpose of the senior design project reusing components of the log in system will be crucial. The team members need to be able to implement the login system themselves if they need to and then route their own pages after. The login system, albeit simple, can be sometimes tricky to implement if one does't have knowledge of how the app.tsx works. The existing login system is designed to be modular and easy to expand, allowing developers to repurpose the structure for future use cases. The navigation logic in *`App.tsx`* is central to this flexibility, as it uses React Navigation to manage routes dynamically based on the user's authentication state. Specifically, the *`Stack.Navigator` in `App.tsx`* defines the flow of screens, such as directing users to the `Login` screen when unauthenticated and to the *`InsideLayout`* when authenticated. To replace the "List" page with a user information page, developers can modify the *`InsideLayout`* function by swapping the *`List`* component with a user information component. For instance, they can replace *`<InsideStack.Screen name="My todos" component={List} />`* with *`<InsideStack.Screen name="User Info" component={UserInfo} />`.* This approach makes it easy to route users to any new page by simply adding or modifying the *`Stack.Screen`* definitions in *`App.tsx`*, ensuring seamless integration of new features while maintaining the core authentication flow.
 
 # Future Improvements
 

@@ -27,19 +27,19 @@ The login system for our glucose monitoring app plays an important role in ensur
 This login system will create a safe, smooth, and comfortable entry point for all users into their personalized glucose monitoring experience.
 
 # Tools and Technologies Used 
-To develop the login system for the app I used a wide variety of tools needed to develop an authentication system for an app . The tools were selected for their scalability, security features, and ease of integration to provide a seamless experience for the users. Each one played an important role in combining the functionality of the app: from building the app to handling user authentication. Below is a summary of the key tools and how they contributed toward the project.
+To develop the login system for the app, there are a wide variety of tools that are needed. The tools were selected for their scalability, security features, and ease of integration to provide a seamless experience for the users. Each one played an important role in combining the functionality of the app: from building the app to handling user authentication. Below is a summary of the key tools and how they contributed toward the project.
 
 **React Native:**
-React Native is the framework used to build the mobile app. It allowed me to create a cross-platform application that works on both Android and iOS devices with a single codebase. This ensured the app’s accessibility to a wider audience while maintaining high performance.
+React Native is the framework used to build the mobile app. It allows one to create a cross-platform application that works on both Android and iOS devices with a single codebase. This ensured the app’s accessibility to a wider audience while maintaining high performance.
 
 **Expo:**
 One can use react native without a framework. However it is recommended that most developers benefit from using a React Native Framework like Expo. Expo provides features like file-based routing, high-quality universal libraries, and the ability to write plugins that modify native code without having to manage native files.
 
 **Expo CLI:**
-Expo CLI was used to simplify the setup, testing, and deployment process. It enabled me to quickly initialize the React Native app and focus on the core functionality without worrying about complex configurations.
+Expo CLI was used to simplify the setup, testing, and deployment process. It enables one to quickly initialize the React Native app and focus on the core functionality without worrying about complex configurations.
 
 **React Navigation:**
-To handle navigation between screens such as login, signup, and the main dashboard, I used React Navigation. It provided smooth transitions between views and ensured that users could easily navigate through the app.
+To handle navigation between screens such as login, signup, and the main dashboard, React Navigation was used. It provided smooth transitions between views and ensured that users could easily navigate through the app.
 
 **TS/.tsx:**
 TypeScript was used alongside React Native to create strongly-typed components (.tsx files). This ensured that properties and states were explicitly defined, reducing potential bugs and making it easier to scale the app in the future. Also gives us better type safety.
@@ -49,9 +49,9 @@ Firebase is a platform developed by Google that provides a suite of tools for bu
 
 # Implementation
 
-At first, we set up a new React Native project with the following steps:
+At first, setting up a new React Native project is necessary. The steps are as follows:
 
-### 1. We first create a React Native project using the command:
+### 1. First create a React Native project using the command:
 
 ```
 npx create-expo-app [name] -t expo-template-blank-typescript
@@ -59,29 +59,29 @@ npx create-expo-app [name] -t expo-template-blank-typescript
 ```
 This creates a blank expo app with typescript. npx runs the tool without globally installing it, ensuring you use the latest version. 
 
-### 2. Then we need to install firebase in order to implement authentication for the login system:
+### 2. Then install firebase in order to implement authentication for the login system:
 ```
 npx expo install firebase
 ```
 **expo install:**
-This is an Expo-specific command for installing dependencies.It automatically selects compatible versions of the library (in this case, Firebase) to work seamlessly with your project's Expo SDK version.
+This is an Expo-specific command for installing dependencies. It automatically selects compatible versions of the library (in this case, Firebase) to work seamlessly with your project's Expo SDK version.
 
 **Firebase:** 
-Refers to the Firebase JavaScript SDK. This library allows you to connect your app to Firebase's backend services.
+Refers to the Firebase JavaScript SDK. This library allows one to connect the app to Firebase's backend services.
 
-### 3. We need to install the firebase dependencies that will allow us work with firebase and navigate our pages from log in to some other page
+### 3. Next, install the firebase dependencies that will allow to work with firebase and navigate the pages from log in to some other page
 ```
 npm install @react-navigation/native @react-navigation/native-stack
 ```
 The command installs the core navigation library and the stack navigator module for React Native applications. These libraries allow one to implement stack-based navigation that enables smooth transitions between screens, such as the login, signup, and main application interface. In a login system, the structure would ensure that users remain on-screen, either unauthenticated on the login screen, routing them to the main interface upon login. Structuring screens in a stack, this system of navigation provides intuition to the flow that might enable users to move across different screens seamlessly while maintaining flow logically and an intuitive, user-friendly app experience.
-Then we run this command ,
+Then, run the following command ,
 ```
 npx expo install react-native-screens react-native-safe area-context
 ```
 The command installs the two dependencies that are basically required by React Navigation to work as expected in a React Native app. The library react-native-screens improves performance, using native views for navigation, hence reducing memory usage and smoothing transitions between screens. The react-native-safe-area-context library will make sure the app content respects safe areas on the device by not overlapping the status bar, navigation bar, or screen notches. These libraries are very important in making a smooth and articulate-looking navigation system, let alone in the login system, where screens like login, signup, and the main interface need to portray properly on different devices, thus providing a smooth experience for the user.
 
 ### 4. Create Firebase project:
-In order  to use firebase services we need to create an account with firebase and create a project with firebase on the firebase website. In my case I named the project app2. We can create a project depending on what platform one might use. So, for the login system I did it for the web as it is both android and ios compatible.
+In order  to use firebase services, creating a firebase account and making a project with firebase on the firebase website is necessary. In my case I named the project app2. We can create a project depending on what platform one might use. So, for the login system I did it for the web as it is both android and ios compatible.
 
 ![Screenshot 2024-12-11 010802](https://github.com/user-attachments/assets/3ca6ccd6-5786-4e09-b6f5-b3f0694daf12)
 
@@ -106,7 +106,7 @@ This snippet should be included in the project (typically in a file like `Fireba
 
 ### 6. Creating login screen:
 
-Now that we have everything initialized and ready. We can start working on the actual log in page, which users will use to log into the app.
+Now that everything is initialized and ready. Create the login page, which users will use to log into the app.
 ```
 `import { View, TextInput, StyleSheet, ActivityIndicator, Button, KeyboardAvoidingView, Text, TouchableOpacity } from 'react-native';`
 
@@ -176,14 +176,14 @@ Now that we have everything initialized and ready. We can start working on the a
 
    `};`
 ```
-Since we installed dependencies using firebase auth. We are good to use them in the login screen. This code defines a *Login* component in React Native, which provides functionality for users to log in or sign up using Firebase Authentication. It uses state variables to manage user input (email and password) and loading status during authentication. The *signIn* function handles user login by calling Firebase's *signInWithEmailAndPassword* method, while the *signUp* function registers new users using *createUserWithEmailAndPassword*. Both functions manage errors by displaying alerts if the process fails, ensuring feedback is provided to the user. The component's user interface consists of *TextInput* fields for email and password, buttons to trigger login or sign-up actions, and a loading spinner displayed during authentication. Overall, this component integrates Firebase Authentication with a user-friendly UI to enable secure login and registration. This code allows us to create the login page the user can sign in or sign up.
+Since, dependencies using firebase auth has been installed. This allows the usage of them in the login screen. This code defines a *Login* component in React Native, which provides functionality for users to log in or sign up using Firebase Authentication. It uses state variables to manage user input (email and password) and loading status during authentication. The *signIn* function handles user login by calling Firebase's *signInWithEmailAndPassword* method, while the *signUp* function registers new users using *createUserWithEmailAndPassword*. Both functions manage errors by displaying alerts if the process fails, ensuring feedback is provided to the user. The component's user interface consists of *TextInput* fields for email and password, buttons to trigger login or sign-up actions, and a loading spinner displayed during authentication. Overall, this component integrates Firebase Authentication with a user-friendly UI to enable secure login and registration. This code allows us to create the login page the user can sign in or sign up.
 
 ![Screenshot 2024-12-11 011539](https://github.com/user-attachments/assets/54768ca3-66b2-4589-818a-bb6112eed190)
 
 
 ### 7.Creating Auxiliary Screens
 
-It seems logical to create some pages that the user can see after logging in. Most apps will have users route to a different page after logging in or inside the app. In our case, it is supposed to be a page where the user can enter their information such as height, weight etc. But, for now, we can just make do with some dummy pages to make sure that the login system is actually working. So,I created a page called List.tsx. There isn’t much to see on it. Just the idea is to show that we can route to different pages after logging in. 
+It seems logical to create some pages that the user can see after logging in. Most apps will have users route to a different page after logging in or inside the app. In this case, it is supposed to be a page where the user can enter their information such as height, weight etc. But, for now, just make do with some dummy pages to make sure that the login system is actually working. So, create an arbritary dummy page called List.tsx. There isn’t much to see on it. Just the idea is to show that we can route to different pages after logging in. 
 
 **List.tsx:**
 ```
@@ -240,7 +240,7 @@ The List component in React Native serves as a screen for logged-in users, provi
 ![Screenshot 2024-12-11 011728](https://github.com/user-attachments/assets/e0a3ffb4-afcd-4279-9027-efe165965666)
 
 ### 8. Routing navigation using App.tsx
-Since we have our login page, we need something that will let us route from the login page to something else. So, after logging in the user should move to a different screen. In order to do that, we need to handle navigation of the app. Which can be done in App.tsx. This is the routing center of our app. How the user goes from one page to another is being handled here.
+After creating the login page, routing the login page to some other page is necessary. So, after logging in the user should move to a different screen. In order to do that, there needs to be something to handle navigation of the app. Which can be done in App.tsx. This is the routing center of our app. How the user goes from one page to another is being handled here.
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
@@ -300,14 +300,14 @@ export default function App() {
 This code manages the app's navigation and user authentication flow, combining React Navigation and Firebase Authentication to create a dynamic and user-friendly structure. The InsideStack is a secondary navigation stack created using createNativeStackNavigator, and it is used to handle navigation between screens in the authenticated part of the app, such as the "My todos" (List) screen and the "details" (Details) screen. This stack allows users to move seamlessly between these screens once they have logged in. The onAuthStateChanged function, provided by Firebase Authentication, listens for changes in the user's authentication state, such as logging in or out. It updates the user state with the current user's information or sets it to null if no user is logged in. This mechanism ensures that the app dynamically adjusts its navigation structure: if a user is authenticated, they are shown the InsideLayout, while unauthenticated users remain on the Login screen. The NavigationContainer serves as the root container for React Navigation, enabling navigation functionality throughout the app. This setup ensures that the app presents the appropriate screens based on the user's authentication status, providing both a secure and intuitive experience.
 
 # Authentication by Firebase
-Now that our app is working and we have everything set up. We can log in just like any other login system and go into the app. Now one might wonder how this is happening? What exactly is firebase doing that allows us to securely create an account and log in. How is the authentication happening behind the scenes? Well, there is a great answer to that.
+Now that the app is working and everything is set up. One should be able to log in just like any other login system and go into the app. Now one might wonder how this is happening? What exactly is firebase doing that allows one to securely create an account and log in. How is the authentication happening behind the scenes? Well, there is a great answer to that.
 
 Firebase handles user authentication and account management by providing a secure backend service that ensures user data is protected during creation, storage, and access. When a user signs up using `createUserWithEmailAndPassword`, their email and password are transmitted securely over HTTPS to Firebase, which validates the input and hashes the password using an industry-standard algorithm like bcrypt. This hashing ensures that even if the database were compromised, raw passwords remain inaccessible. Firebase also generates a unique identifier (UID) for each user, which is used to associate the user with other data in Firebase services like Firestore or Realtime Database. Similarly, when users log in using `signInWithEmailAndPassword`, Firebase securely verifies their credentials, and if correct, issues a signed and encrypted ID token. This token acts as proof of authentication, allowing the app to recognize and verify the user throughout their session. Additionally, Firebase updates the user's metadata, such as their last sign-in time, which is visible in the Firebase console.
 
 Firebase also manages the user’s authentication state through features like the `onAuthStateChanged` listener, which tracks whether the user is logged in or logged out and adjusts the app’s interface accordingly. For instance, logged-in users can be directed to the main app interface, while unauthenticated users remain on the login screen. The authentication state is securely persisted across sessions using mechanisms like token encryption and secure storage, ensuring users do not need to log in repeatedly. Firebase synchronizes this information with its backend, which is reflected in the Authentication section of the Firebase console, showing user emails, UIDs, creation dates, and last sign-in times. This data is encrypted at rest and in transit, providing additional layers of security. Furthermore, access to the Firebase console is restricted to authorized administrators, ensuring that only those with the correct permissions can view or manage user accounts. With these robust features, Firebase provides a reliable and secure system for handling authentication and protecting user data.
 
 ![Screenshot 2024-12-11 012009](https://github.com/user-attachments/assets/b8b069a7-ec59-47af-bfb8-9c3f73db6854)
-Once we create an account it shows up on the firebase backend. The user information displayed in the Firebase Authentication console, such as email, creation date, last sign-in date, and unique user ID (UID), is securely stored in Firebase’s **Authentication backend**, which is part of Google Cloud’s managed infrastructure. Firebase saves this data in an encrypted database, ensuring passwords are hashed using secure algorithms like bcrypt and that all data is encrypted at rest and transmitted over HTTPS to prevent interception. This backend also tracks metadata, such as the user’s authentication method and activity history, which is synced in real-time with the Firebase console for administrative management. Only authorized administrators can access and manage this data via the console, where they can perform actions such as resetting passwords, deleting users, or adding new accounts. By relying on Firebase’s backend, developers offload the complexity of managing and securing authentication data while leveraging Google's robust cloud security measures.
+Once someone creates an account in the app, it shows up on the firebase backend. The user information displayed in the Firebase Authentication console, such as email, creation date, last sign-in date, and unique user ID (UID), is securely stored in Firebase’s **Authentication backend**, which is part of Google Cloud’s managed infrastructure. Firebase saves this data in an encrypted database, ensuring passwords are hashed using secure algorithms like bcrypt and that all data is encrypted at rest and transmitted over HTTPS to prevent interception. This backend also tracks metadata, such as the user’s authentication method and activity history, which is synced in real-time with the Firebase console for administrative management. Only authorized administrators can access and manage this data via the console, where they can perform actions such as resetting passwords, deleting users, or adding new accounts. By relying on Firebase’s backend, developers offload the complexity of managing and securing authentication data while leveraging Google's robust cloud security measures.
 
 # Security
 
@@ -347,20 +347,20 @@ While Firebase provides robust security features, there are some potential pitfa
 
 # Future Expandability
 
-Now that we have talked about how the app works and how secure it is through firebase. For the purpose of our project we will need to reuse the login system and route new pages. Our team members need to be able to implement the login system themselves if they need to and then route their own pages after. The login system, albeit simple, can be sometimes tricky to implement if you don't have knowledge of how the app.tsx works. The existing login system is designed to be modular and easy to expand, allowing developers to repurpose the structure for future use cases. The navigation logic in *`App.tsx`* is central to this flexibility, as it uses React Navigation to manage routes dynamically based on the user's authentication state. Specifically, the *`Stack.Navigator` in `App.tsx`* defines the flow of screens, such as directing users to the `Login` screen when unauthenticated and to the *`InsideLayout`* when authenticated. To replace the "List" page with a user information page, developers can modify the *`InsideLayout`* function by swapping the *`List`* component with a user information component. For instance, they can replace *`<InsideStack.Screen name="My todos" component={List} />`* with *`<InsideStack.Screen name="User Info" component={UserInfo} />`.* This approach makes it easy to route users to any new page by simply adding or modifying the *`Stack.Screen`* definitions in *`App.tsx`*, ensuring seamless integration of new features while maintaining the core authentication flow.
+Now that the app works and it is evident how secure it is through firebase. For the purpose of the senior design project reusing components of the log in system will be crucial. The team members need to be able to implement the login system themselves if they need to and then route their own pages after. The login system, albeit simple, can be sometimes tricky to implement if you don't have knowledge of how the app.tsx works. The existing login system is designed to be modular and easy to expand, allowing developers to repurpose the structure for future use cases. The navigation logic in *`App.tsx`* is central to this flexibility, as it uses React Navigation to manage routes dynamically based on the user's authentication state. Specifically, the *`Stack.Navigator` in `App.tsx`* defines the flow of screens, such as directing users to the `Login` screen when unauthenticated and to the *`InsideLayout`* when authenticated. To replace the "List" page with a user information page, developers can modify the *`InsideLayout`* function by swapping the *`List`* component with a user information component. For instance, they can replace *`<InsideStack.Screen name="My todos" component={List} />`* with *`<InsideStack.Screen name="User Info" component={UserInfo} />`.* This approach makes it easy to route users to any new page by simply adding or modifying the *`Stack.Screen`* definitions in *`App.tsx`*, ensuring seamless integration of new features while maintaining the core authentication flow.
 
 # Future Improvements
 
-Currently the login system works fine. It works how a login system is expected to work. But, it is quite simple. In order to be a production grade product, we might need something that is more geared toward user friendliness. Such as being able to recover passwords if they forget it, or if they prefer to use a different service to log in other than email. These are things that are quite common nowadays. Adding support for third-party logins through providers like Google, Microsoft, or Facebook would be an excellent future improvement to the existing login system. This feature, known as **social authentication**, allows users to log in using accounts they already have with these platforms, making the process faster and more convenient. Firebase makes it straightforward to integrate these options by supporting OAuth-based authentication for major providers. To implement this, developers would need to enable the desired provider in the Firebase Authentication console, configure the client ID and secret provided by the third-party platform, and update the app to include additional buttons on the login screen (e.g., "Sign in with Google"). These buttons would trigger Firebase's OAuth flow, securely authenticating the user and retrieving their credentials. Incorporating social logins not only enhances the user experience by reducing friction during sign-up but also broadens accessibility, as users are more likely to log in if they don’t need to create a new account. This improvement would make the system more versatile and appealing for a wider audience.  
+Currently the login system works fine. It works how a login system is expected to work. But, it is quite simple. In order to be a production grade product, there are some improvements that can be done, which are geared toward user friendliness. Such as, being able to recover passwords if someone forgets it, or if someone prefers to use a different service to log in other than email. These are things that are quite common nowadays. Adding support for third-party logins through providers like Google, Microsoft, or Facebook would be an excellent future improvement to the existing login system. This feature, known as **social authentication**, allows users to log in using accounts they already have with these platforms, making the process faster and more convenient. Firebase makes it straightforward to integrate these options by supporting OAuth-based authentication for major providers. To implement this, developers would need to enable the desired provider in the Firebase Authentication console, configure the client ID and secret provided by the third-party platform, and update the app to include additional buttons on the login screen (e.g., "Sign in with Google"). These buttons would trigger Firebase's OAuth flow, securely authenticating the user and retrieving their credentials. Incorporating social logins not only enhances the user experience by reducing friction during sign-up but also broadens accessibility, as users are more likely to log in if they don’t need to create a new account. This improvement would make the system more versatile and appealing for a wider audience.  
 
 # Sources:  
-[https://firebase.google.com/docs/auth](https://firebase.google.com/docs/auth)
+1. [https://firebase.google.com/docs/auth](https://firebase.google.com/docs/auth)
 
-[https://firebase.google.com/docs/firestore/security/get-started](https://firebase.google.com/docs/firestore/security/get-started)
+2. [https://firebase.google.com/docs/firestore/security/get-started](https://firebase.google.com/docs/firestore/security/get-started)
 
-[https://cloud.google.com/security/](https://cloud.google.com/security/)
+3. [https://cloud.google.com/security/](https://cloud.google.com/security/)
 
-[https://rnfirebase.io/](https://rnfirebase.io/)
+4. [https://rnfirebase.io/](https://rnfirebase.io/)
 
-[https://owasp.org/API-Security/editions/2023/en/0x11-t10/](https://owasp.org/API-Security/editions/2023/en/0x11-t10/)
+5. [https://owasp.org/API-Security/editions/2023/en/0x11-t10/](https://owasp.org/API-Security/editions/2023/en/0x11-t10/)
 
